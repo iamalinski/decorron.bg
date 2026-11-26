@@ -3,11 +3,7 @@
 @section('content')
     <x-breadcrumbs />
 
-    <header class="page-intro">
-        <div class="container-site page-intro__inner">
-            <h1>{{ $heading }}</h1>
-        </div>
-    </header>
+    <x-page-intro eyebrow="Decorron" :title="$heading" />
 
     <section class="section section--tight" style="padding-top: 0">
         <div class="container-site">

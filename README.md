@@ -47,6 +47,11 @@ UI_BASE_URL=http://decorron.bg.test npm run test:ui   # …or run it against Lar
 npm run lighthouse              # Lighthouse (mobile) → tests/lighthouse/*.html
 ```
 
+Note for Laragon/Windows: Apache's thread-safe mod_php reads `.env` in a way that is not thread-safe, so under
+parallel requests an occasional request can fail with "No application encryption key". When `UI_BASE_URL` is set,
+the suite runs `php artisan config:cache` before and `config:clear` after the run. Production setups (php-fpm and
+`config:cache`) are not affected.
+
 The UI suite seeds a few **test records** with very long Bulgarian strings (`StressTestSeeder`, names start with
 „Тест:“). Delete them in the admin before going live. Full-page screenshots for visual review are written to
 `tests/screenshots/` (375, 768 and 1440 px).

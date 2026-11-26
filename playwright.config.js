@@ -17,6 +17,7 @@ export default defineConfig({
     retries: 0,
     reporter: [['list'], ['html', { outputFolder: 'tests/ui-report', open: 'never' }]],
     globalSetup: './tests/ui/global-setup.js',
+    globalTeardown: './tests/ui/global-teardown.js',
     use: {
         baseURL: process.env.UI_BASE_URL || `http://127.0.0.1:${port}`,
         locale: 'bg-BG',

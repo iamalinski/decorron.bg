@@ -30,7 +30,7 @@ test.describe('keyboard UX', () => {
                     if (!el || el === document.body) return true;
                     const r = el.getBoundingClientRect();
                     return r.bottom > 0 && r.top < window.innerHeight;
-                }, null, { timeout: 1500 }).catch(() => {});
+                }, null, { timeout: 3000 }).catch(() => {});
                 const info = await page.evaluate(() => {
                     const el = document.activeElement;
                     if (!el || el === document.body) return null;

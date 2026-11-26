@@ -10,10 +10,12 @@
     <x-lightbox />
     <div {{ $attributes->class('gallery') }} data-gallery role="group" aria-label="{{ $label }}">
         @if ($layout === 'product')
+            <div class="mat">
             <a class="gallery__main frame frame--4x3 frame--contain" href="{{ $images->fallbackUrl($items[0]['path'], 1920) }}"
                data-lightbox-item="0" data-caption="{{ $items[0]['alt'] ?? '' }}" aria-label="Увеличи снимка 1 от {{ count($items) }}">
                 <x-picture :path="$items[0]['path']" :alt="$items[0]['alt'] ?? ''" sizes="(min-width: 80rem) 690px, (min-width: 64rem) 55vw, 100vw" :eager="$eagerFirst" />
             </a>
+            </div>
             @if (count($items) > 1)
                 <div class="gallery__thumbs">
                     @foreach ($items as $i => $item)
@@ -28,7 +30,7 @@
         @else
             <div @class(["gallery__grid", "gallery__grid--pairs" => in_array(count($items), [2, 4], true)])>
                 @foreach ($items as $i => $item)
-                    <a class="frame frame--4x3" href="{{ $images->fallbackUrl($item['path'], 1920) }}"
+                    <a class="frame frame--4x3 mat" href="{{ $images->fallbackUrl($item['path'], 1920) }}"
                        data-lightbox-item="{{ $i }}" data-caption="{{ $item['alt'] ?? '' }}" aria-label="Увеличи снимка {{ $i + 1 }} от {{ count($items) }}" data-reveal="image">
                         <x-picture :path="$item['path']" :alt="$item['alt'] ?? ''" sizes="(min-width: 64rem) 400px, 50vw" />
                     </a>

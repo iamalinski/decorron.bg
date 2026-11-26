@@ -11,7 +11,7 @@
 @endphp
 <header class="site-header" data-header>
     <div class="container-site site-header__inner">
-        <x-logo variant="light" />
+        <x-logo />
 
         <div class="site-header__actions">
             <nav class="main-nav" aria-label="Основна навигация">
@@ -21,7 +21,7 @@
                     @endforeach
                 </ul>
             </nav>
-            <a class="btn btn--light header-cta" href="{{ $inquiryUrl }}">Запитване</a>
+            <a class="btn header-cta" href="{{ $inquiryUrl }}">Запитване</a>
 
             <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobilno-menyu" data-menu-open>
                 <span>Меню</span>
@@ -37,7 +37,7 @@
     <dialog class="mobile-menu" id="mobilno-menyu" aria-label="Меню" data-menu>
         <div class="container-site">
             <div class="mobile-menu__top">
-                <x-logo variant="light" />
+                <x-logo />
                 <button type="button" class="menu-toggle" data-menu-close aria-label="Затвори менюто">
                     <span>Затвори</span>
                     <x-glyph name="close" />
@@ -51,7 +51,7 @@
                         @endforeach
                     </ul>
                 </nav>
-                <a class="btn btn--light" href="{{ $inquiryUrl }}" data-menu-link>Изпрати запитване</a>
+                <a class="btn" href="{{ $inquiryUrl }}" data-menu-link>Изпрати запитване <x-glyph name="chevron" /></a>
                 <div class="mobile-menu__meta">
                     @if ($settings->phone)
                         <a href="{{ $settings->phoneHref() }}" class="link-arrow"><x-glyph name="phone" /> {{ $settings->phone }}</a>

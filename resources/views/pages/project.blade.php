@@ -9,8 +9,10 @@
                 @if ($project->eventType)
                     <p class="eyebrow"><a href="{{ $project->eventType->url() }}">{{ $project->eventType->name }}</a></p>
                 @endif
-                <h1 class="break-anywhere">{{ $project->title }}</h1>
-                <dl class="project-meta">
+                <p class="script" aria-hidden="true" data-reveal>история в детайли</p>
+                <h1 class="break-anywhere" data-split>{{ $project->title }}</h1>
+                <div class="divider" aria-hidden="true" data-reveal><x-glyph name="sparkle" /></div>
+                <dl class="project-meta" data-reveal>
                     @if ($project->event_date)
                         <div><dt>Дата</dt><dd>{{ $project->event_date->locale('bg')->translatedFormat('j F Y') }} г.</dd></div>
                     @endif
@@ -23,12 +25,14 @@
 
         <div class="container-site">
             @if ($project->cover)
-                <div class="frame frame--16x9" data-reveal="image">
-                    <x-picture :path="$project->cover" :alt="$project->cover_alt ?: $project->title" sizes="(min-width: 80rem) 1240px, 100vw" :eager="true" />
+                <div class="mat">
+                    <div class="frame frame--16x9">
+                        <x-picture :path="$project->cover" :alt="$project->cover_alt ?: $project->title" sizes="(min-width: 80rem) 1200px, 100vw" :eager="true" />
+                    </div>
                 </div>
             @endif
 
-            <div class="prose-site text-soft" style="margin-block: clamp(40px, 5vw, 64px)">
+            <div class="prose-site project-story" data-reveal>
                 @if ($project->excerpt)
                     <p class="lead">{{ $project->excerpt }}</p>
                 @endif
@@ -36,15 +40,15 @@
             </div>
 
             @if ($project->galleryItems())
-                <section aria-labelledby="galeriya" style="margin-bottom: clamp(48px, 6vw, 80px)">
-                    <h2 id="galeriya" style="margin-bottom: 24px">Галерия</h2>
+                <section aria-labelledby="galeriya" style="margin-bottom: clamp(72px, 9vw, 128px)">
+                    <x-section-heading script="мигове от празника" title="Галерия" id="galeriya" />
                     <x-gallery :items="$project->galleryItems()" label="Снимки от {{ $project->title }}" />
                 </section>
             @endif
 
             @if ($videoId = $project->youtubeId())
-                <section aria-labelledby="video" style="margin-bottom: clamp(48px, 6vw, 80px)">
-                    <h2 id="video" style="margin-bottom: 24px">Видео</h2>
+                <section aria-labelledby="video" style="margin-bottom: clamp(72px, 9vw, 128px)">
+                    <x-section-heading title="Видео" id="video" />
                     <x-youtube :id="$videoId" :title="$project->title" />
                 </section>
             @endif
@@ -54,7 +58,7 @@
     @if ($relatedProducts->isNotEmpty())
         <section class="section section--linen" aria-labelledby="izpolzvani">
             <div class="container-site">
-                <x-section-heading eyebrow="Цени" title="Декорации от този проект" id="izpolzvani" />
+                <x-section-heading script="използвани в проекта" eyebrow="Цени" title="Декорации от този проект" id="izpolzvani" />
                 <div class="grid-cards">
                     @foreach ($relatedProducts as $product)
                         <x-product-card :product="$product" />

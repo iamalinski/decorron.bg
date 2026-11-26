@@ -27,7 +27,7 @@ test.describe('fonts, accessibility and SEO', () => {
                         used.set(key, (used.get(key) || '') + own);
                     }
                     const missing = [];
-                    const shipped = { Manrope: ['400', '500', '600'], 'Cormorant Garamond': ['500', '600'] };
+                    const shipped = { Manrope: ['400', '500'], 'Cormorant Garamond': ['400', '500'], 'Great Vibes': ['400'] };
                     for (const [key, text] of used) {
                         const [style, weight, family] = key.split('|');
                         if (!shipped[family]) { missing.push(`Unexpected font family: ${family}`); continue; }
@@ -111,7 +111,7 @@ test.describe('motion safety', () => {
             const problems = watchPage(page);
             await page.goto(tpl.path, { waitUntil: 'networkidle' });
             // Above-the-fold content must not wait for scrolling.
-            await page.waitForTimeout(1200);
+            await page.waitForTimeout(3500);
             const firstScreenHidden = await page.evaluate(() => [...document.querySelectorAll('[data-reveal]')]
                 .filter((el) => el.getBoundingClientRect().top < window.innerHeight && Number(getComputedStyle(el).opacity) < 0.99).length);
             expect(firstScreenHidden).toBe(0);
@@ -120,7 +120,7 @@ test.describe('motion safety', () => {
                 await page.mouse.wheel(0, 600);
                 await page.waitForTimeout(50);
             }
-            await page.waitForTimeout(1500);
+            await page.waitForTimeout(4500);
             expect(await hiddenContent(page)).toEqual([]);
             expect(problems).toEqual([]);
             await context.close();

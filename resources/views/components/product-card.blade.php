@@ -1,12 +1,14 @@
 @props(['product', 'headingLevel' => 'h3', 'showCategory' => true, 'eager' => false])
 @php $image = $product->mainImage(); @endphp
-<article class="card" data-reveal>
-    <div class="frame frame--4x3">
+<article class="card">
+    <div class="mat">
+    <div class="frame frame--4x3" @unless ($eager) data-reveal="image" @endunless>
         @if ($image)
             <x-picture :path="$image['path']" :alt="$image['alt']" :eager="$eager" sizes="(min-width: 80rem) 400px, (min-width: 64rem) 31vw, (min-width: 40rem) 48vw, 100vw" />
         @endif
     </div>
-    <div class="card__body">
+    </div>
+    <div class="card__body" data-reveal>
         @if ($showCategory && $product->category)
             <p class="card__meta">{{ $product->category->name }}</p>
         @endif

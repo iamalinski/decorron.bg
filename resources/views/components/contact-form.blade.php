@@ -114,8 +114,9 @@
             <div>
                 <button type="submit" class="btn" data-submit>
                     <span data-submit-label>Изпрати запитването</span>
+                    <x-glyph name="chevron" />
                 </button>
-                <p class="field__hint" style="margin-top: 12px">Полетата със * са задължителни.</p>
+                <p class="field__hint" style="margin-top: 14px">Полетата със * са задължителни.</p>
             </div>
         </form>
     @endif

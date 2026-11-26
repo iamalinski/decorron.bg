@@ -289,7 +289,7 @@ export async function auditLayout(page, { mobile }) {
 
 /** All [data-reveal] content must be fully visible. */
 export async function hiddenContent(page) {
-    return page.evaluate(() => [...document.querySelectorAll('[data-reveal], main h1, main h2, main p')]
+    return page.evaluate(() => [...document.querySelectorAll('[data-reveal], [data-split], [data-split] .char, main h1, main h2, main p')]
         .filter((el) => {
             const s = getComputedStyle(el);
             if (el.closest('[hidden], dialog:not([open]), .sr-only')) return false;

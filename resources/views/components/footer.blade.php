@@ -1,12 +1,12 @@
 <footer class="site-footer" id="dolu">
     <div class="container-site">
-        <div class="site-footer__grid">
-            <div class="site-footer__brand">
-                <x-logo variant="light" />
-                <p>{{ $settings->tagline ?: 'Декорация за събития, създадена с внимание към всеки детайл.' }}</p>
-                <x-social-links />
-            </div>
+        <div class="site-footer__brand">
+            <x-logo :tagline="false" />
+            <p class="script" aria-hidden="true">моменти, които остават</p>
+            <p class="text-soft" style="max-width: 34rem">{{ $settings->tagline ?: 'Декорация за събития, създадена с внимание към всеки детайл.' }}</p>
+        </div>
 
+        <div class="site-footer__grid">
             <nav aria-label="Навигация в долната част" id="navigatsia-dolu">
                 <h2 class="site-footer__title">Навигация</h2>
                 <ul class="site-footer__list">
@@ -39,7 +39,15 @@
                         <li><a href="{{ $settings->phoneHref() }}">{{ $settings->phone }}</a></li>
                     @endif
                     <li><span>{{ $settings->city ?: 'Велико Търново' }}, България</span></li>
+                    @if ($settings->working_hours)
+                        <li><span>{{ $settings->working_hours }}</span></li>
+                    @endif
                 </ul>
+            </div>
+
+            <div>
+                <h2 class="site-footer__title">Последвайте ни</h2>
+                <x-social-links style="flex-direction: column; align-items: center" />
             </div>
         </div>
 

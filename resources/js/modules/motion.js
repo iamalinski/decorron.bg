@@ -24,7 +24,7 @@ function initSmoother() {
     const smoother = ScrollSmoother.create({
         wrapper,
         content,
-        smooth: 0.8,
+        smooth: 1.2,
         effects: false,
         smoothTouch: false,
         normalizeScroll: false,
@@ -50,11 +50,16 @@ function initSmoother() {
         smoother.scrollTo(documentTop(target) - offset(), true);
         // Move focus once the smooth scroll has settled: ScrollSmoother re-centres
         // any focused element that is not yet in view, which would overshoot tall sections.
-        window.setTimeout(() => focusTarget(target), 1000);
+        window.setTimeout(() => focusTarget(target), 1400);
     });
 
     // Position of an element in the document, independent of the current smoothing state.
-    const documentTop = (el) => el.getBoundingClientRect().top - Number(gsap.getProperty(content, 'y') || 0);
+    // Layout position (ignores transforms such as reveal animations still in progress).
+    const documentTop = (el) => {
+        let y = 0;
+        for (let node = el; node; node = node.offsetParent) y += node.offsetTop;
+        return y;
+    };
 
     // Initial hash (e.g. /#kontakti or after a form redirect).
     if (window.location.hash) {

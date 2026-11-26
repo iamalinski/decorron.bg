@@ -3,14 +3,7 @@
 @section('content')
     <x-breadcrumbs />
 
-    <header class="page-intro">
-        <x-ornament name="arch" class="ornament--corner ornament--hide-sm" style="right: 4%; top: -10px; width: 140px;" />
-        <div class="container-site page-intro__inner">
-            <p class="eyebrow">Портфолио</p>
-            <h1>Декорации от наши събития</h1>
-            <p class="lead">Рождени дни, кръщенета, сватби и корпоративни празници – всяко събитие е подредено според историята и стила на домакините.</p>
-        </div>
-    </header>
+    <x-page-intro script="истории в детайли" eyebrow="Портфолио" title="Декорации от наши събития" lead="Рождени дни, кръщенета, сватби и корпоративни празници – всяко събитие е подредено според историята и стила на домакините." ornament="arch" />
 
     <section class="section section--tight" style="padding-top: 0" aria-label="Проекти">
         <div class="container-site">

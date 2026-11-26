@@ -1,13 +1,16 @@
-@props(['variant' => 'light', 'link' => true])
+@props(['variant' => 'dark', 'link' => true, 'tagline' => true])
 @php
-    // "light" = white logo for dark backgrounds, "dark" = dark logo for light backgrounds.
+    // "dark" = dark logo for the light header/footer, "light" = white logo for dark backgrounds.
     $file = $variant === 'light' ? $settings->logo_light : $settings->logo_dark;
     $tag = $link ? 'a' : 'span';
 @endphp
-<{{ $tag }} @if ($link) href="{{ route('home') }}" aria-label="Decorron – начална страница" @endif {{ $attributes->class('logo') }}>
+<{{ $tag }} @if ($link) href="{{ route('home') }}" @endif {{ $attributes->class('logo') }}>
     @if ($file)
-        <img src="{{ Storage::disk('public')->url($file) }}" alt="Decorron" width="160" height="36" @if (! $link) loading="lazy" @endif>
+        <img src="{{ Storage::disk('public')->url($file) }}" alt="Decorron – начална страница" width="180" height="40" @if (! $link) loading="lazy" @endif>
     @else
-        <span class="logo__wordmark">Decorron</span>
+        <span class="logo__wordmark">Decorron<span class="sr-only"> – начална страница</span></span>
+        @if ($tagline)
+            <span class="logo__tagline" aria-hidden="true">Декорация за събития</span>
+        @endif
     @endif
 </{{ $tag }}>

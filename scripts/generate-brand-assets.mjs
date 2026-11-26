@@ -14,7 +14,9 @@ mkdirSync(`${pub}/images`, { recursive: true });
 
 const font = (file) => `data:font/woff2;base64,${readFileSync(`${pub}/fonts/${file}`).toString('base64')}`;
 const fontFaces = `
-@font-face{font-family:'Cormorant Garamond';font-weight:500;src:url(${font('cormorant-garamond-latin-500-normal.woff2')}) format('woff2');unicode-range:U+0000-00FF}
+@font-face{font-family:'Cormorant Garamond';font-weight:400;src:url(${font('cormorant-garamond-latin-400-normal.woff2')}) format('woff2');unicode-range:U+0000-00FF}
+@font-face{font-family:'Great Vibes';src:url(${font('great-vibes-cyrillic-400-normal.woff2')}) format('woff2');unicode-range:U+0400-045F}
+@font-face{font-family:'Great Vibes';src:url(${font('great-vibes-latin-400-normal.woff2')}) format('woff2');unicode-range:U+0000-00FF}
 @font-face{font-family:'Cormorant Garamond';font-weight:500;src:url(${font('cormorant-garamond-cyrillic-500-normal.woff2')}) format('woff2');unicode-range:U+0400-045F}
 @font-face{font-family:'Manrope';font-weight:500;src:url(${font('manrope-latin-500-normal.woff2')}) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
 @font-face{font-family:'Manrope';font-weight:500;src:url(${font('manrope-cyrillic-500-normal.woff2')}) format('woff2');unicode-range:U+0400-045F}`;
@@ -28,19 +30,19 @@ const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
 </svg>`;
 writeFileSync(`${pub}/favicon.svg`, faviconSvg);
 
-const sprig = `<svg width="180" height="60" viewBox="0 0 180 60" fill="none" stroke="#C9A87C" stroke-width="1.2" stroke-linecap="round">
+const sprig = `<svg width="180" height="60" viewBox="0 0 180 60" fill="none" stroke="#A6917C" stroke-width="1.2" stroke-linecap="round">
   <path d="M4 30 C60 30 120 30 176 30"/>
   ${[30, 55, 80, 105, 130, 155].map((x, i) => `<ellipse cx="${x}" cy="${i % 2 ? 22 : 38}" rx="9" ry="4" transform="rotate(${i % 2 ? -25 : 25} ${x} ${i % 2 ? 22 : 38})"/>`).join('')}
 </svg>`;
 
 const ogHtml = `<!doctype html><html lang="bg"><head><meta charset="utf-8"><style>${fontFaces}
   body{margin:0}
-  .og{width:1200px;height:630px;background:#212121;color:#F7F3EE;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
-      background-image:radial-gradient(ellipse at 50% 0%, rgba(201,168,124,.16), rgba(0,0,0,0) 60%)}
-  .wordmark{font-family:'Cormorant Garamond';font-weight:500;font-size:150px;letter-spacing:.06em;line-height:1}
-  .sub{font-family:'Manrope';font-weight:500;font-size:30px;letter-spacing:.14em;text-transform:uppercase;color:#D9C8B4}
+  .og{width:1200px;height:630px;background:#f6f4ef;color:#3d3631;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;box-sizing:border-box;border:18px solid #fffdf9;outline:1px solid #e3dccf;outline-offset:-30px}
+  .wordmark{font-family:'Cormorant Garamond';font-weight:400;font-size:118px;letter-spacing:.22em;margin-right:-.22em;line-height:1;text-transform:uppercase}
+  .script{font-family:'Great Vibes';font-size:64px;color:#977f66;line-height:1.2}
+  .sub{font-family:'Manrope';font-weight:500;font-size:22px;letter-spacing:.3em;text-transform:uppercase;color:#7a6550}
 </style></head><body><div class="og">
-  <div class="wordmark">Decorron</div>${sprig}
+  <div class="wordmark">Decorron</div><div class="script">моменти, които остават</div>
   <div class="sub">Декорация за събития · Велико Търново</div>
 </div></body></html>`;
 

@@ -33,6 +33,7 @@
         <env name="TELESCOPE_ENABLED" value="false"/>
         <env name="NIGHTWATCH_ENABLED" value="false"/>
         <env name="DECORRON_IMAGE_VARIANTS" value="false"/>
+        <env name="DECORRON_INQUIRY_RATE" value="3"/>
         <env name="DECORRON_FORCE_CANONICAL" value="false"/>
         <env name="APP_URL" value="http://decorron.bg.test"/>
         <env name="ADMIN_EMAIL" value="admin@decorron.bg"/>

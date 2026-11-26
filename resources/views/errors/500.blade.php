@@ -12,15 +12,15 @@
         @font-face { font-family: 'Cormorant Garamond'; font-weight: 500; font-display: swap; src: url('/fonts/cormorant-garamond-cyrillic-500-normal.woff2') format('woff2'); unicode-range: U+0400-045F; }
         @font-face { font-family: 'Cormorant Garamond'; font-weight: 500; font-display: swap; src: url('/fonts/cormorant-garamond-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
         * { box-sizing: border-box; margin: 0; }
-        body { min-height: 100svh; display: grid; grid-template-rows: auto 1fr; background: #f7f3ee; color: #212121; font: 17px/1.65 'Manrope', Arial, sans-serif; }
-        header { background: #212121; color: #f7f3ee; padding: 18px max(16px, 4vw); }
+        body { min-height: 100svh; display: grid; grid-template-rows: auto 1fr; background: #f6f4ef; color: #51483f; font: 17px/1.65 'Manrope', Arial, sans-serif; }
+        header { background: #f6f4ef; color: #3d3631; border-bottom: 1px solid #e3dccf; padding: 18px max(16px, 4vw); }
         header a { color: inherit; text-decoration: none; font: 500 1.85rem/1 'Cormorant Garamond', Georgia, serif; letter-spacing: .06em; }
         main { display: grid; align-content: center; gap: 24px; width: 100%; max-width: 760px; margin: 0 auto; padding: 64px max(16px, 4vw); }
         .code { font: 500 clamp(4.5rem, 3rem + 6vw, 8rem)/1 "Cormorant Garamond", Georgia, serif; color: #a8865a; }
         h1 { font: 500 clamp(2.25rem, 1.6rem + 3vw, 3.6rem)/1.1 'Cormorant Garamond', Georgia, serif; text-wrap: balance; overflow-wrap: anywhere; }
         p { color: #4a4643; }
         .row { display: flex; flex-wrap: wrap; gap: 12px; }
-        .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 26px; border: 1px solid #212121; border-radius: 4px; background: #212121; color: #f7f3ee; font-weight: 600; text-decoration: none; }
+        .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 26px; border: 1px solid #212121; border-radius: 4px; background: #212121; color: #f6f4ef; font-weight: 600; text-decoration: none; }
         .btn--o { background: transparent; color: #212121; }
         a:focus-visible { outline: 2px solid #7e6038; outline-offset: 3px; }
     </style>

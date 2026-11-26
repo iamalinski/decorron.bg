@@ -3,16 +3,7 @@
 @section('content')
     <x-breadcrumbs />
 
-    <header class="page-intro">
-        <x-ornament name="olive" class="ornament--corner ornament--hide-sm" style="right: 3%; top: 0;" />
-        <div class="container-site page-intro__inner">
-            <p class="eyebrow">Цени · всички цени са в евро</p>
-            <h1>{{ $heading }}</h1>
-            @if ($intro)
-                <p class="lead">{{ $intro }}</p>
-            @endif
-        </div>
-    </header>
+    <x-page-intro script="цени и вдъхновение" eyebrow="Цени · всички цени са в евро" :title="$heading" :lead="$intro" ornament="olive" />
 
     <section class="section section--tight" style="padding-top: 0" aria-label="Продукти">
         <div class="container-site">

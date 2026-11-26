@@ -4,6 +4,9 @@
     @case('menu')<path d="M4 7h16M4 12h16M4 17h16"/>@break
     @case('close')<path d="M6 6l12 12M18 6 6 18"/>@break
     @case('arrow-right')<path d="M5 12h14M13 6l6 6-6 6"/>@break
+    @case('chevron')<path d="m9 5 7 7-7 7"/>@break
+    @case('arrow-up-right')<path d="M7 17 17 7M8 7h9v9"/>@break
+    @case('sparkle')<path d="M12 2c.6 4.8 2.6 7.6 8 10-5.4 2.4-7.4 5.2-8 10-.6-4.8-2.6-7.6-8-10 5.4-2.4 7.4-5.2 8-10z" fill="currentColor" stroke="none"/>@break
     @case('arrow-left')<path d="M19 12H5M11 6l-6 6 6 6"/>@break
     @case('phone')<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>@break
     @case('mail')<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>@break
