@@ -27,7 +27,7 @@
                 <h2 class="sr-only">Продукти{{ $category ? ' в категория '.$category->name : '' }}</h2>
                 <div class="grid-cards">
                     @foreach ($products as $product)
-                        <x-product-card :product="$product" :show-category="! $category" />
+                        <x-product-card :product="$product" :show-category="! $category" :eager="$loop->first" />
                     @endforeach
                 </div>
                 {{ $products->links() }}

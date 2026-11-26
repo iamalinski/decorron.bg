@@ -56,7 +56,7 @@
         @if ($testimonials->isNotEmpty())
             <div class="testimonials">
                 <x-section-heading eyebrow="Отзиви" :title="$home->testimonials_title ?: 'Какво казват клиентите ни'" level="h3" />
-                <div class="grid-cards">
+                <div class="grid-cards testimonials__grid">
                     @foreach ($testimonials as $testimonial)
                         <figure class="testimonial" data-reveal>
                             <blockquote>„{{ trim($testimonial->text, '„“"') }}“</blockquote>

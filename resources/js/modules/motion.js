@@ -4,89 +4,12 @@ import { ScrollSmoother } from 'gsap/ScrollSmoother';
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 
-const EASE = 'power2.out';
-
 /**
- * Calm, one-time reveal animations plus optional light smooth scrolling on desktop.
- * Only opacity, transform and clip-path are animated.
+ * Light smooth scrolling (GSAP ScrollSmoother) for desktop devices with a fine pointer.
+ * Loaded on demand from app.js; reveal animations live in reveal.js (CSS transitions).
  */
 export function initMotion() {
-    const html = document.documentElement;
-    if (!html.classList.contains('motion-ok')) return;
-
     initSmoother();
-    initReveals();
-    initDrawLines();
-}
-
-function initReveals() {
-    const elements = gsap.utils.toArray('[data-reveal]');
-    const viewportBottom = window.innerHeight;
-
-    // Content already on screen appears right away with a short stagger.
-    const inView = elements.filter((el) => el.getBoundingClientRect().top < viewportBottom);
-    const later = elements.filter((el) => !inView.includes(el));
-
-    reveal(inView, 0.06);
-
-    ScrollTrigger.batch(later, {
-        start: 'top 92%',
-        once: true,
-        onEnter: (batch) => reveal(batch, 0.08),
-    });
-
-    // Safety net: never leave anything hidden (e.g. print, anchor jumps, find-in-page).
-    window.addEventListener('beforeprint', () => reveal(elements, 0));
-    window.setTimeout(() => ScrollTrigger.refresh(), 400);
-}
-
-function reveal(batch, stagger) {
-    if (!batch.length) return;
-    batch.forEach((el) => {
-        el.style.willChange = 'opacity, transform';
-    });
-    const images = batch.filter((el) => el.dataset.reveal === 'image');
-    const texts = batch.filter((el) => el.dataset.reveal !== 'image');
-
-    if (texts.length) {
-        gsap.fromTo(texts, { opacity: 0, y: 16 }, {
-            opacity: 1, y: 0, duration: 0.6, ease: EASE, stagger,
-            onComplete: () => done(texts),
-        });
-    }
-    if (images.length) {
-        gsap.fromTo(images, { opacity: 0, clipPath: 'inset(0% 0% 8% 0%)' }, {
-            opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: EASE, stagger,
-            onComplete: () => done(images),
-        });
-    }
-}
-
-function done(elements) {
-    elements.forEach((el) => {
-        el.classList.add('is-revealed');
-        gsap.set(el, { clearProps: 'opacity,transform,clipPath,willChange' });
-    });
-}
-
-function initDrawLines() {
-    gsap.utils.toArray('.ornament').forEach((svg) => {
-        if (svg.getBoundingClientRect().width === 0) return;
-        const paths = svg.querySelectorAll('[data-draw]');
-        if (!paths.length) return;
-
-        paths.forEach((path) => {
-            const length = path.getTotalLength();
-            gsap.set(path, { strokeDasharray: length, strokeDashoffset: length });
-        });
-
-        ScrollTrigger.create({
-            trigger: svg,
-            start: 'top 95%',
-            once: true,
-            onEnter: () => gsap.to(paths, { strokeDashoffset: 0, duration: 1.6, ease: 'power1.out', stagger: 0.15 }),
-        });
-    });
 }
 
 function initSmoother() {

@@ -20,8 +20,8 @@
 @font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/cormorant-garamond-cyrillic-600-normal.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/cormorant-garamond-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
-@font-face { font-family: 'Manrope Fallback'; src: local('Arial'), local('Helvetica Neue'), local('Helvetica'); size-adjust: 101%; ascent-override: 106%; descent-override: 29.7%; line-gap-override: 0%; }
-@font-face { font-family: 'Cormorant Fallback'; src: local('Times New Roman'), local('Times'); size-adjust: 95.4%; ascent-override: 96.4%; descent-override: 30.4%; line-gap-override: 0%; }
+@font-face { font-family: 'Manrope Fallback'; src: local('Arial'), local('Helvetica Neue'), local('Helvetica'); size-adjust: 106.6%; ascent-override: 100.4%; descent-override: 28.1%; line-gap-override: 0%; }
+@font-face { font-family: 'Cormorant Fallback'; src: local('Times New Roman'), local('Times'); size-adjust: 99.8%; ascent-override: 92.2%; descent-override: 29%; line-gap-override: 0%; }
 
 /* -------------------------------------------------------------------------
  * Design tokens
@@ -168,7 +168,7 @@
 .section--ink h1, .section--ink h2, .section--ink h3 { color: var(--ivory); }
 .section--tight { padding-block: clamp(48px, 6vw, 80px); }
 
-.prose-site { max-width: 68ch; }
+.prose-site { max-width: 44rem; }
 .prose-site > * + * { margin-top: 1em; }
 .prose-site h2 { margin-top: 1.6em; font-size: clamp(1.6rem, 1.3rem + 1vw, 2.2rem); }
 .prose-site h3 { margin-top: 1.4em; }
@@ -180,7 +180,7 @@
 .prose-site blockquote { border-left: 2px solid var(--sand); padding-left: 1em; font-family: var(--font-serif); font-size: 1.3em; font-style: italic; }
 
 .text-soft { color: var(--ink-soft); }
-.lead { font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem); line-height: 1.65; color: var(--ink-soft); max-width: 60ch; }
+.lead { font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem); line-height: 1.65; color: var(--ink-soft); max-width: 38rem; }
 .break-anywhere { overflow-wrap: anywhere; }
 
 /* Eyebrow label above headings */
@@ -678,8 +678,8 @@ input[type='date'].field__control::-webkit-date-and-time-value { text-align: lef
 
 /* CTA band */
 .cta-band { display: grid; gap: 24px; justify-items: start; padding: clamp(32px, 5vw, 64px); background: var(--ink); color: var(--ivory); border-radius: var(--radius-lg); position: relative; overflow: hidden; }
-.cta-band h2 { color: var(--ivory); max-width: 22ch; }
-.cta-band p { color: var(--sand); max-width: 56ch; }
+.cta-band h2 { color: var(--ivory); max-width: 14em; }
+.cta-band p { color: var(--sand); max-width: 36rem; }
 .cta-band__ornament { position: absolute; right: -20px; bottom: -10px; width: 220px; color: var(--color-champagne-light); opacity: 0.35; pointer-events: none; }
 @media (max-width: 47.99rem) { .cta-band__ornament { width: 140px; opacity: 0.2; } }
 
@@ -768,3 +768,13 @@ html.has-smoother #smooth-wrapper { overflow: hidden; }
 /* Serif text uses only the shipped weights (500/600). */
 .testimonial blockquote, .manager__quote, .prose-site blockquote, .project-nav a span:last-child { font-weight: 500; }
 @media (min-width: 64rem) { .gallery__grid--pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Tablet: keep the portrait a comfortable size and avoid orphan testimonial cards. */
+@media (max-width: 63.99rem) {
+    .manager { max-width: 440px; }
+    .testimonials__grid { grid-template-columns: minmax(0, 1fr); max-width: 44rem; }
+}
+
+/* Reveal transitions (triggered by reveal.js; nothing is hidden without JS or with reduced motion). */
+html.js.motion-ok [data-reveal] { transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out); }
+html.js.motion-ok [data-reveal='image'] { transition: opacity 0.8s var(--ease-out), clip-path 0.8s var(--ease-out); }

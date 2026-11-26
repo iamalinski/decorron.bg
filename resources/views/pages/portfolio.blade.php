@@ -27,7 +27,7 @@
                 <h2 class="sr-only">Проекти{{ $activeType ? ' – '.$activeType->name : '' }}</h2>
                 <div class="grid-cards">
                     @foreach ($projects as $project)
-                        <x-project-card :project="$project" />
+                        <x-project-card :project="$project" :eager="$loop->first" />
                     @endforeach
                 </div>
                 {{ $projects->links() }}

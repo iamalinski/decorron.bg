@@ -30,7 +30,7 @@
                 <x-ornament name="arch" class="hero__arch" />
                 <div class="hero__composition">
                     @foreach ($heroImages as $i => $image)
-                        <div @class(['frame', 'frame--3x4 frame--arch' => $i === 0, 'frame--1x1' => $i > 0]) data-reveal="image">
+                        <div @class(['frame', 'frame--3x4 frame--arch' => $i === 0, 'frame--1x1' => $i > 0])>
                             <x-picture
                                 :path="$image['path']"
                                 :alt="$image['alt'] ?? ''"
