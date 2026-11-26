@@ -24,6 +24,11 @@ return [
     */
     'form_min_seconds' => (int) env('DECORRON_FORM_MIN_SECONDS', 3),
 
+    /*
+    | Inquiry submissions allowed per minute and IP (hourly limit is 4×).
+    */
+    'inquiry_rate_per_minute' => (int) env('DECORRON_INQUIRY_RATE', 3),
+
     'turnstile' => [
         'site_key' => env('TURNSTILE_SITE_KEY'),
         'secret_key' => env('TURNSTILE_SECRET_KEY'),

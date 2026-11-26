@@ -28,3 +28,8 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+/tests/screenshots/*.png
+!/tests/screenshots/.gitkeep
+/tests/ui-report
+/test-results

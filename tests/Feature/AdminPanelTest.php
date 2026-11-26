@@ -49,6 +49,22 @@ class AdminPanelTest extends SeededTestCase
     }
 
     #[Test]
+    public function settings_survive_a_serializing_cache_store(): void
+    {
+        // Laravel 13 refuses to unserialize objects from the cache; settings must be cached as arrays.
+        config(['cache.default' => 'file']);
+        SiteSetting::query()->firstOrFail()->update(['phone' => '+359 877 555 444']);
+
+        SiteSetting::current();
+        $memo = new \ReflectionProperty(SiteSetting::class, 'memo');
+        $memo->setValue(null, null);
+
+        $this->assertSame('+359 877 555 444', SiteSetting::current()->phone);
+        $this->assertTrue(SiteSetting::current()->exists);
+        SiteSetting::flushCache();
+    }
+
+    #[Test]
     public function saving_settings_clears_the_cached_settings(): void
     {
         $this->actingAs(User::query()->firstOrFail());

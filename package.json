@@ -4,7 +4,12 @@
     "type": "module",
     "scripts": {
         "build": "vite build",
-        "dev": "vite"
+        "dev": "vite",
+        "test:ui": "playwright test",
+        "test:ui:report": "playwright show-report tests/ui-report",
+        "lighthouse": "node scripts/lighthouse.mjs",
+        "assets:brand": "node scripts/generate-brand-assets.mjs",
+        "assets:placeholders": "node scripts/generate-placeholders.mjs"
     },
     "devDependencies": {
         "@axe-core/playwright": "^4.14.1",

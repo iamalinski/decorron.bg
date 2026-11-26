@@ -3,18 +3,18 @@
  * without JS; this only adds focus management and a loading state.
  */
 export function initForms() {
-    // After a server-side error, focus the first invalid field.
-    const invalid = document.querySelector('[data-inquiry-form] [aria-invalid="true"]');
-    if (invalid) {
-        invalid.focus({ preventScroll: true });
-        invalid.scrollIntoView({ block: 'center' });
-    }
-
-    // After success, move focus to the confirmation message.
-    const success = document.querySelector('[data-form-success]');
-    if (success) {
-        success.focus({ preventScroll: true });
-        success.scrollIntoView({ block: 'center' });
+    // After a server-side error focus the first invalid field; after success the
+    // confirmation. Runs after "load" because the browser's own #fragment handling
+    // would otherwise reset focus to <body>.
+    const focusTarget = document.querySelector('[data-inquiry-form] [aria-invalid="true"]')
+        || document.querySelector('[data-form-success]');
+    if (focusTarget) {
+        const apply = () => setTimeout(() => {
+            focusTarget.focus({ preventScroll: true });
+            focusTarget.scrollIntoView({ block: 'center', behavior: 'instant' });
+        }, 50);
+        if (document.readyState === 'complete') apply();
+        else window.addEventListener('load', apply, { once: true });
     }
 
     document.querySelectorAll('[data-inquiry-form]').forEach((form) => {

@@ -15,7 +15,6 @@ use App\Services\SeoService;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -40,8 +39,8 @@ class AppServiceProvider extends ServiceProvider
 
         RateLimiter::for('inquiries', function (Request $request) {
             return [
-                Limit::perMinute(3)->by('inq-min:'.$request->ip()),
-                Limit::perHour(10)->by('inq-hour:'.$request->ip()),
+                Limit::perMinute((int) config('decorron.inquiry_rate_per_minute'))->by('inq-min:'.$request->ip()),
+                Limit::perHour((int) config('decorron.inquiry_rate_per_minute') * 4)->by('inq-hour:'.$request->ip()),
             ];
         });
 
@@ -51,7 +50,7 @@ class AppServiceProvider extends ServiceProvider
             }
         });
 
-        View::composer(['components.footer', 'components.header'], function ($view): void {
+        View::composer('components.footer', function ($view): void {
             $view->with('footerCategories', $this->footerCategories());
         });
     }
@@ -60,7 +59,7 @@ class AppServiceProvider extends ServiceProvider
     private function footerCategories(): \Illuminate\Support\Collection
     {
         try {
-            return Cache::remember('decorron.footer-categories', 600, fn () => Category::query()->active()->get(['id', 'name', 'slug']));
+            return Category::query()->active()->get(['id', 'name', 'slug']);
         } catch (Throwable) {
             return collect();
         }

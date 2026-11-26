@@ -4,7 +4,7 @@
     $err = fn (string $f) => $errors->has($f);
     $describedBy = fn (string $f, ?string $hint = null) => trim(($hint ? $hint.' ' : '').($errors->has($f) ? 'greshka-'.$f : '')) ?: null;
 @endphp
-<div id="forma" class="contact-form" tabindex="-1">
+<div id="forma" class="contact-form">
     @if (session('inquiry_sent'))
         <div class="alert alert--success" role="status" tabindex="-1" data-form-success>
             <x-glyph name="check" />

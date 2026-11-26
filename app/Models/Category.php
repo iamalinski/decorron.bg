@@ -24,12 +24,6 @@ class Category extends Model
         return ['is_active' => 'boolean'];
     }
 
-    protected static function booted(): void
-    {
-        static::saved(fn () => Cache::forget('decorron.footer-categories'));
-        static::deleted(fn () => Cache::forget('decorron.footer-categories'));
-    }
-
     public function products(): HasMany
     {
         return $this->hasMany(Product::class);

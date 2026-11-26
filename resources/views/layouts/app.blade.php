@@ -43,8 +43,12 @@
     <link rel="manifest" href="{{ asset('site.webmanifest') }}">
     <meta name="theme-color" content="#212121">
 
+    {{-- Faces used above the fold (Bulgarian text plus Latin punctuation and digits). --}}
     <link rel="preload" href="{{ asset('fonts/manrope-cyrillic-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('fonts/manrope-latin-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('fonts/manrope-cyrillic-600-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{{ asset('fonts/cormorant-garamond-cyrillic-500-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('fonts/cormorant-garamond-latin-500-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
     @stack('preload')
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])

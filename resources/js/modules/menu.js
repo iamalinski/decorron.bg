@@ -1,4 +1,5 @@
 import { lockScroll, unlockScroll } from './scroll-lock';
+import { trapFocus } from './focus-trap';
 
 /**
  * Mobile menu as a native modal <dialog>: focus is trapped by the browser,
@@ -8,6 +9,8 @@ export function initMenu() {
     const dialog = document.querySelector('[data-menu]');
     const opener = document.querySelector('[data-menu-open]');
     if (!dialog || !opener || typeof dialog.showModal !== 'function') return;
+
+    trapFocus(dialog);
 
     const open = () => {
         dialog.showModal();

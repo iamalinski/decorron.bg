@@ -121,50 +121,60 @@ function initSmoother() {
         const url = new URL(link.href, window.location.href);
         if (url.pathname !== window.location.pathname || url.search !== window.location.search || !url.hash) return;
         const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
-        if (!target) return;
+        if (!target || !active) return;
         event.preventDefault();
         history.pushState(null, '', url.hash);
-        smoother.scrollTo(target, true, `top ${offset()}px`);
-        focusTarget(target);
+        smoother.scrollTo(documentTop(target) - offset(), true);
+        // Move focus once the smooth scroll has settled: ScrollSmoother re-centres
+        // any focused element that is not yet in view, which would overshoot tall sections.
+        window.setTimeout(() => focusTarget(target), 1000);
     });
+
+    // Position of an element in the document, independent of the current smoothing state.
+    const documentTop = (el) => el.getBoundingClientRect().top - Number(gsap.getProperty(content, 'y') || 0);
 
     // Initial hash (e.g. /#kontakti or after a form redirect).
     if (window.location.hash) {
         const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
         if (target) {
-            requestAnimationFrame(() => smoother.scrollTo(target, false, `top ${offset()}px`));
+            requestAnimationFrame(() => smoother.scrollTo(documentTop(target) - offset(), false));
         }
     }
 
-    // Native scroll requests on the wrapper (focus, find-in-page, scrollIntoView)
-    // are converted into smoother scroll so nothing ends up misaligned.
+    /**
+     * Hands scrolling back to the browser. Used as soon as the visitor navigates
+     * with the keyboard (Tab) or the browser needs a native scroll (find-in-page,
+     * focus, scrollIntoView), so these never lag behind or misalign.
+     */
+    let active = true;
+    const disable = (targetY) => {
+        if (!active) return;
+        active = false;
+        const y = targetY ?? smoother.scrollTop();
+        smoother.kill();
+        html.classList.remove('has-smoother');
+        html.style.scrollBehavior = 'auto';
+        window.scrollTo({ top: y, behavior: 'instant' });
+        html.style.scrollBehavior = '';
+        ScrollTrigger.refresh();
+    };
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Tab') disable();
+    }, true);
+
     wrapper.addEventListener('scroll', () => {
-        if (wrapper.scrollTop !== 0) {
-            const delta = wrapper.scrollTop;
-            wrapper.scrollTop = 0;
-            smoother.scrollTop(smoother.scrollTop() + delta);
-        }
+        if (!active || wrapper.scrollTop === 0) return;
+        const y = smoother.scrollTop() + wrapper.scrollTop;
+        wrapper.scrollTop = 0;
+        disable(y);
     }, { passive: true });
 
-    // Keyboard focus moving off-screen keeps the element visible.
-    document.addEventListener('focusin', (event) => {
-        const el = event.target;
-        if (!(el instanceof HTMLElement) || !content.contains(el)) return;
-        const rect = el.getBoundingClientRect();
-        if (rect.top < offset() || rect.bottom > window.innerHeight) {
-            smoother.scrollTo(el, false, 'center center');
-        }
-    });
-
-    window.addEventListener('decorron:scroll-lock', (e) => smoother.paused(e.detail.locked));
+    window.addEventListener('decorron:scroll-lock', (e) => active && smoother.paused(e.detail.locked));
 
     // Respect a later switch to reduced motion.
     window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (e) => {
-        if (e.matches) {
-            smoother.kill();
-            html.classList.remove('has-smoother');
-            html.style.scrollBehavior = '';
-        }
+        if (e.matches) disable();
     });
 }
 

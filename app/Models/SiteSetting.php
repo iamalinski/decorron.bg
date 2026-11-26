@@ -29,17 +29,32 @@ class SiteSetting extends Model
         static::deleted(fn () => static::flushCache());
     }
 
+    private static ?self $memo = null;
+
+    /**
+     * The settings row, cached as a plain attribute array (the cache never stores objects).
+     */
     public static function current(): self
     {
-        try {
-            return Cache::rememberForever(self::CACHE_KEY, fn () => static::query()->first() ?? new static(static::defaults()));
-        } catch (Throwable) {
-            return new static(static::defaults());
+        if (static::$memo) {
+            return static::$memo;
         }
+
+        try {
+            $attributes = Cache::rememberForever(self::CACHE_KEY, fn () => static::query()->first()?->getAttributes() ?? []);
+        } catch (Throwable) {
+            $attributes = [];
+        }
+
+        return static::$memo = is_array($attributes) && $attributes !== []
+            ? (new static)->newFromBuilder($attributes)
+            : new static(static::defaults());
     }
 
     public static function flushCache(): void
     {
+        static::$memo = null;
+
         try {
             Cache::forget(self::CACHE_KEY);
         } catch (Throwable) {

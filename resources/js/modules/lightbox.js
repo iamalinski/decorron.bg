@@ -1,4 +1,5 @@
 import { lockScroll, unlockScroll } from './scroll-lock';
+import { trapFocus } from './focus-trap';
 
 /**
  * Accessible lightbox on a native modal <dialog>.
@@ -15,6 +16,8 @@ export function initLightbox() {
     const prevBtn = dialog.querySelector('[data-lightbox-prev]');
     const nextBtn = dialog.querySelector('[data-lightbox-next]');
     const stage = dialog.querySelector('[data-lightbox-stage]');
+
+    trapFocus(dialog);
 
     let items = [];
     let index = 0;

@@ -16,7 +16,7 @@
         header { background: #212121; color: #f7f3ee; padding: 18px max(16px, 4vw); }
         header a { color: inherit; text-decoration: none; font: 500 1.85rem/1 'Cormorant Garamond', Georgia, serif; letter-spacing: .06em; }
         main { display: grid; align-content: center; gap: 24px; width: 100%; max-width: 760px; margin: 0 auto; padding: 64px max(16px, 4vw); }
-        .code { font: 500 clamp(4.5rem, 3rem + 6vw, 8rem)/1 'Cormorant Garamond', Georgia, serif; color: #d9c8b4; }
+        .code { font: 500 clamp(4.5rem, 3rem + 6vw, 8rem)/1 "Cormorant Garamond", Georgia, serif; color: #a8865a; }
         h1 { font: 500 clamp(2.25rem, 1.6rem + 3vw, 3.6rem)/1.1 'Cormorant Garamond', Georgia, serif; text-wrap: balance; overflow-wrap: anywhere; }
         p { color: #4a4643; }
         .row { display: flex; flex-wrap: wrap; gap: 12px; }

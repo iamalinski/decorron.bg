@@ -26,7 +26,7 @@
                 </div>
             @endif
         @else
-            <div class="gallery__grid">
+            <div @class(["gallery__grid", "gallery__grid--pairs" => in_array(count($items), [2, 4], true)])>
                 @foreach ($items as $i => $item)
                     <a class="frame frame--4x3" href="{{ $images->fallbackUrl($item['path'], 1920) }}"
                        data-lightbox-item="{{ $i }}" data-caption="{{ $item['alt'] ?? '' }}" aria-label="Увеличи снимка {{ $i + 1 }} от {{ count($items) }}" data-reveal="image">
