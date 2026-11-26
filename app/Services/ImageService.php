@@ -121,7 +121,7 @@ class ImageService
      */
     public function generate(?string $path, bool $force = false): void
     {
-        if (! $path || ! $this->disk()->exists($path)) {
+        if (! config('decorron.image_variants') || ! $path || ! $this->disk()->exists($path)) {
             return;
         }
 

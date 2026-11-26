@@ -172,6 +172,15 @@ class SeoService
     /** Rewrites a local URL (http://decorron.bg.test/…) to the public canonical host. */
     public static function toPublicUrl(string $url): string
     {
+        $converted = self::convertToPublic($url);
+        $public = config('decorron.public_url');
+
+        // The home page is always "https://decorron.bg/" (with a trailing slash).
+        return $converted === $public ? $public.'/' : (str_starts_with($converted, $public.'?') ? $public.'/'.substr($converted, strlen($public)) : $converted);
+    }
+
+    private static function convertToPublic(string $url): string
+    {
         $public = config('decorron.public_url');
         $local = rtrim(url('/'), '/');
 

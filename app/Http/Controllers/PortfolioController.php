@@ -49,7 +49,7 @@ class PortfolioController extends Controller
         $project->load('eventType', 'products.category');
 
         $seo->title($project->meta_title ?: $project->title)
-            ->description($project->meta_description ?: $project->excerpt ?: strip_tags((string) $project->description))
+            ->description($project->meta_description ?: rtrim((string) ($project->excerpt ?: strip_tags((string) $project->description)), '.').'. '.($project->eventType?->name ?? 'Декорация').' с декорация от Decorron, Велико Търново.')
             ->image($project->og_image ?: $project->cover)
             ->type('article')
             ->breadcrumbs([

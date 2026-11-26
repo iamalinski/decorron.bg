@@ -152,6 +152,7 @@ class CatalogueSeeder extends Seeder
                 'short_description' => 'Фото стена с балони, цветя и декоративни елементи.',
                 'description' => 'Цялостен фото кът с фон, балонна инсталация и декоративни подиуми. Създаден е да изглежда добре както на живо, така и в кадър.',
                 'price_type' => PriceType::From, 'price' => 260,
+                'is_featured' => true,
                 'included' => $included('ширина около 2,5 м', 'пастелна гама', 'Включени монтаж и демонтаж', '5–7 дни'),
                 'images' => ['foto-kat-s-arka', 'tsvetna-stena-za-snimki'],
             ],

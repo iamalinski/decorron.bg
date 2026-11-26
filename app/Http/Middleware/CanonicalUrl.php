@@ -17,6 +17,10 @@ class CanonicalUrl
 
     public function handle(Request $request, Closure $next): Response
     {
+        // Per-request page meta (SeoService / SchemaService) must never leak between requests
+        // when the application instance is reused (tests, long-running workers).
+        app()->forgetScopedInstances();
+
         if (! in_array($request->method(), ['GET', 'HEAD'], true)) {
             return $next($request);
         }

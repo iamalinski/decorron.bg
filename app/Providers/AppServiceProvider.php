@@ -45,7 +45,7 @@ class AppServiceProvider extends ServiceProvider
             ];
         });
 
-        View::composer(['layouts.*', 'components.*', 'sections.*', 'pages.*', 'errors.*'], function ($view): void {
+        View::composer(['layouts.*', 'components.*', 'sections.*', 'pages.*', 'errors.*', 'errors::*', 'emails.*'], function ($view): void {
             if (! array_key_exists('settings', $view->getData())) {
                 $view->with('settings', SiteSetting::current());
             }

@@ -32,5 +32,10 @@
         <env name="PULSE_ENABLED" value="false"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
         <env name="NIGHTWATCH_ENABLED" value="false"/>
+        <env name="DECORRON_IMAGE_VARIANTS" value="false"/>
+        <env name="DECORRON_FORCE_CANONICAL" value="false"/>
+        <env name="APP_URL" value="http://decorron.bg.test"/>
+        <env name="ADMIN_EMAIL" value="admin@decorron.bg"/>
+        <env name="ADMIN_PASSWORD" value="test-password-123"/>
     </php>
 </phpunit>

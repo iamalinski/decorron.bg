@@ -20,7 +20,7 @@ class ProductController extends Controller
         abort_unless($product->is_active && $product->category?->is_active, 404);
 
         $seo->title($product->meta_title ?: $product->name.' – '.$product->category->name)
-            ->description($product->meta_description ?: $product->short_description ?: strip_tags((string) $product->description))
+            ->description($product->meta_description ?: $this->fallbackDescription($product))
             ->image($product->og_image ?: $product->mainImage()['path'] ?? null)
             ->type('product')
             ->breadcrumbs([
@@ -43,5 +43,16 @@ class ProductController extends Controller
             'related' => $related,
             'projects' => $product->projects()->active()->limit(3)->get(),
         ]);
+    }
+
+    /**
+     * Builds a ~150 character description from the content when no meta description is set.
+     */
+    private function fallbackDescription(Product $product): string
+    {
+        $text = rtrim(trim((string) ($product->short_description ?: strip_tags((string) $product->description))), '.');
+        $price = $product->hasPrice() ? 'Цена: '.$product->priceLabel().'.' : 'Цена по запитване.';
+
+        return str_replace("\u{00A0}", ' ', $text.'. '.$price.' '.$product->category->name.' от Decorron, Велико Търново.');
     }
 }

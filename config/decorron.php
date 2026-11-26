@@ -34,6 +34,11 @@ return [
         'password' => env('ADMIN_PASSWORD'),
     ],
 
+    /*
+    | Generate WebP/AVIF variants on save (disabled in the PHP test suite for speed).
+    */
+    'image_variants' => (bool) env('DECORRON_IMAGE_VARIANTS', true),
+
     'products_per_page' => 12,
     'projects_per_page' => 9,
 
