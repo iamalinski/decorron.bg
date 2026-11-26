@@ -33,3 +33,4 @@ Thumbs.db
 !/tests/screenshots/.gitkeep
 /tests/ui-report
 /test-results
+/tests/lighthouse

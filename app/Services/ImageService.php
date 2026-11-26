@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use GdImage;
+use Illuminate\Contracts\Filesystem\Filesystem;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 
@@ -19,7 +20,7 @@ class ImageService
 
     public const FORMATS = ['avif', 'webp'];
 
-    private function disk(): \Illuminate\Contracts\Filesystem\Filesystem
+    private function disk(): Filesystem
     {
         return Storage::disk('public');
     }

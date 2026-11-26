@@ -5,6 +5,8 @@ namespace Tests\Feature;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\Project;
+use Illuminate\Contracts\Http\Kernel;
+use Illuminate\Http\Request;
 use PHPUnit\Framework\Attributes\Test;
 
 class SeoFilesAndRedirectsTest extends SeededTestCase
@@ -79,13 +81,13 @@ class SeoFilesAndRedirectsTest extends SeededTestCase
     public function trailing_slash_and_uppercase_redirect_to_canonical_form(): void
     {
         // The test client strips trailing slashes, so the kernel is called directly.
-        $kernel = $this->app->make(\Illuminate\Contracts\Http\Kernel::class);
+        $kernel = $this->app->make(Kernel::class);
 
-        $response = $kernel->handle(\Illuminate\Http\Request::create('http://decorron.bg.test/ceni/', 'GET'));
+        $response = $kernel->handle(Request::create('http://decorron.bg.test/ceni/', 'GET'));
         $this->assertSame(301, $response->getStatusCode());
         $this->assertSame('http://decorron.bg.test/ceni', $response->headers->get('Location'));
 
-        $response = $kernel->handle(\Illuminate\Http\Request::create('http://decorron.bg.test/CENI/Svatba', 'GET'));
+        $response = $kernel->handle(Request::create('http://decorron.bg.test/CENI/Svatba', 'GET'));
         $this->assertSame(301, $response->getStatusCode());
         $this->assertSame('http://decorron.bg.test/ceni/svatba', $response->headers->get('Location'));
     }

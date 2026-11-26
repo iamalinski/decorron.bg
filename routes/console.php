@@ -3,7 +3,6 @@
 use App\Models\Category;
 use App\Models\HomeContent;
 use App\Models\Inquiry;
-use Illuminate\Support\Facades\DB;
 use App\Models\Product;
 use App\Models\Project;
 use App\Models\SiteSetting;
@@ -11,6 +10,7 @@ use App\Models\Testimonial;
 use App\Services\ImageService;
 use App\Services\SitemapService;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schedule;
 
 Artisan::command('decorron:sitemap', function (SitemapService $sitemap) {

@@ -3,7 +3,6 @@
 namespace App\Services;
 
 use App\Enums\PriceType;
-use App\Models\Category;
 use App\Models\HomeContent;
 use App\Models\Product;
 use App\Models\Project;

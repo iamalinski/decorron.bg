@@ -15,6 +15,7 @@ use App\Services\SeoService;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -55,8 +56,8 @@ class AppServiceProvider extends ServiceProvider
         });
     }
 
-    /** @return \Illuminate\Support\Collection<int, Category> */
-    private function footerCategories(): \Illuminate\Support\Collection
+    /** @return Collection<int, Category> */
+    private function footerCategories(): Collection
     {
         try {
             return Category::query()->active()->get(['id', 'name', 'slug']);
