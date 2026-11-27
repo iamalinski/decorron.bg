@@ -46,9 +46,6 @@ class ManageHomePage extends SingletonPage
                         TextInput::make('hero_primary_label')->label('Текст на основния бутон')->maxLength(40),
                         TextInput::make('hero_secondary_label')->label('Текст на втория линк')->maxLength(40),
                     ]),
-                    Fields::gallery('hero_images', 'nachalo', 'първата 1200 × 1600 px (3:4), другите 1200 × 1200 px', 'Снимки (до 3)')
-                        ->maxItems(3)
-                        ->helperText('Първата снимка е най-голямата и се зарежда приоритетно.'),
                 ]),
                 Tab::make('Секции')->schema([
                     TextInput::make('work_title')->label('Нашата работа – заглавие')->maxLength(90),

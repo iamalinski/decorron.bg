@@ -21,11 +21,6 @@ class HomeContentSeeder extends Seeder
             'hero_text' => 'Създаваме декорация за рождени дни, кръщенета, сватби и фирмени празници – подредена, спокойна и с внимание към всеки детайл.',
             'hero_primary_label' => 'Изпрати запитване',
             'hero_secondary_label' => 'Виж портфолиото',
-            'hero_images' => [
-                ['path' => DemoImages::path('arka-ot-balony-shampanya'), 'alt' => 'Арка от балони в цвят шампанско и пудра'],
-                ['path' => DemoImages::path('oformlenie-na-sladka-masa'), 'alt' => 'Сладка маса с торта и балонна украса'],
-                ['path' => DemoImages::path('ukrasa-s-tsvetya-v-pastel'), 'alt' => 'Цветна украса в пастелни тонове'],
-            ],
             'work_title' => 'Събития, които подредихме',
             'work_intro' => 'Балонна декорация, арки и фото кътове от сватби, кръщенета, рождени дни и корпоративни партита.',
             'about_title' => 'Студио за декорация с усет към детайла',

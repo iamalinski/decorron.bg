@@ -3,7 +3,6 @@
 namespace App\Services;
 
 use App\Enums\PriceType;
-use App\Models\HomeContent;
 use App\Models\Product;
 use App\Models\Project;
 use App\Models\SiteSetting;
@@ -71,8 +70,6 @@ class SchemaService
     public function localBusiness(): self
     {
         $settings = SiteSetting::current();
-        $home = HomeContent::current();
-        $heroImage = $home->galleryItems('hero_images')[0]['path'] ?? null;
 
         $node = [
             '@type' => 'LocalBusiness',
@@ -85,7 +82,7 @@ class SchemaService
             'telephone' => $settings->phone,
             'priceRange' => $settings->price_range ?: '€€',
             'currenciesAccepted' => 'EUR',
-            'image' => $this->imageUrl($heroImage) ?? $this->seo->getImageUrl(),
+            'image' => $this->seo->getImageUrl(),
             'logo' => $this->publicUrl(asset('icon-512.png')),
             'address' => [
                 '@type' => 'PostalAddress',

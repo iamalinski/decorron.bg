@@ -17,7 +17,6 @@ class HomeContent extends Model
     protected function casts(): array
     {
         return [
-            'hero_images' => 'array',
             'facts' => 'array',
             'process' => 'array',
         ];
@@ -35,6 +34,6 @@ class HomeContent extends Model
 
     public function galleryColumns(): array
     {
-        return ['hero_images'];
+        return [];
     }
 }

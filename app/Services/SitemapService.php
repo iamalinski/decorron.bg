@@ -40,9 +40,6 @@ class SitemapService
 
         $home = HomeContent::current();
         $homeUrl = $this->url(route('home'), $latest($home->updated_at, $projects->max('updated_at')));
-        foreach ($home->galleryItems('hero_images') as $image) {
-            $this->addImage($homeUrl, $image['path'], $image['alt'] ?? '');
-        }
         $sitemap->add($homeUrl->setPriority(1.0));
 
         $sitemap->add($this->url(route('portfolio.index'), $latest($projects->max('updated_at')))->setPriority(0.8));
