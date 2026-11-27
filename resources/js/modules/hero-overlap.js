@@ -5,7 +5,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 /**
  * Home page: the hero stays in place while the next section (.section--over-hero) slides up over it.
- * As it is covered, the hero text shrinks slightly and fades.
+ * As it is covered, the hero text shrinks and fades almost completely.
  * Loaded on demand from app.js, and only when motion is allowed.
  * When ScrollSmoother is used it must be created first (motion.js calls this afterwards),
  * and this is called again once ScrollSmoother is turned off, to pin against the window instead.
@@ -39,5 +39,5 @@ export function initHeroOverlap() {
             scrub: true,
             invalidateOnRefresh: true,
         },
-    }).to(content, { scale: 0.92, opacity: 0.25, ease: 'none' });
+    }).to(content, { scale: 0.84, opacity: 0.05, ease: 'none' });
 }
