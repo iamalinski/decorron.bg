@@ -40,7 +40,6 @@ class ManageHomePage extends SingletonPage
             Tabs::make('home')->columnSpanFull()->persistTabInQueryString()->tabs([
                 Tab::make('Начало (hero)')->schema([
                     TextInput::make('hero_title')->label('Заглавие (H1)')->required()->maxLength(90),
-                    Textarea::make('hero_text')->label('Подзаглавие')->rows(3)->maxLength(240),
                     Grid::make(2)->schema([
                         TextInput::make('hero_primary_label')->label('Текст на основния бутон')->maxLength(40),
                         TextInput::make('hero_secondary_label')->label('Текст на втория линк')->maxLength(40),

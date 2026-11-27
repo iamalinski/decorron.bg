@@ -17,7 +17,6 @@ class HomeContentSeeder extends Seeder
 
         HomeContent::query()->create([
             'hero_title' => 'Декорация, която се превръща в спомен.',
-            'hero_text' => 'Създаваме декорация за рождени дни, кръщенета, сватби и фирмени празници – подредена, спокойна и с внимание към всеки детайл.',
             'hero_primary_label' => 'Изпрати запитване',
             'hero_secondary_label' => 'Виж портфолиото',
             'hero_images' => [
