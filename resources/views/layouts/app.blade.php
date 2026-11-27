@@ -41,7 +41,7 @@
     <link rel="icon" href="{{ asset('favicon-32.png') }}" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
     <link rel="manifest" href="{{ asset('site.webmanifest') }}">
-    <meta name="theme-color" content="#f6f4ef">
+    <meta name="theme-color" content="#f6f5f2">
 
     @stack('preload')
 

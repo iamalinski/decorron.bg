@@ -14,35 +14,34 @@ mkdirSync(`${pub}/images`, { recursive: true });
 
 const font = (file) => `data:font/woff2;base64,${readFileSync(`${pub}/fonts/${file}`).toString('base64')}`;
 const fontFaces = `
-@font-face{font-family:'Cormorant Garamond';font-weight:400;src:url(${font('cormorant-garamond-latin-400-normal.woff2')}) format('woff2');unicode-range:U+0000-00FF}
 @font-face{font-family:'Great Vibes';src:url(${font('great-vibes-cyrillic-400-normal.woff2')}) format('woff2');unicode-range:U+0400-045F}
 @font-face{font-family:'Great Vibes';src:url(${font('great-vibes-latin-400-normal.woff2')}) format('woff2');unicode-range:U+0000-00FF}
 @font-face{font-family:'Cormorant Garamond';font-weight:500;src:url(${font('cormorant-garamond-cyrillic-500-normal.woff2')}) format('woff2');unicode-range:U+0400-045F}
 @font-face{font-family:'Manrope';font-weight:500;src:url(${font('manrope-latin-500-normal.woff2')}) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
 @font-face{font-family:'Manrope';font-weight:500;src:url(${font('manrope-cyrillic-500-normal.woff2')}) format('woff2');unicode-range:U+0400-045F}`;
 
-/** Monogram "D" with a fine arch, white on ink. */
-const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#212121"/>
-  <path d="M21 16h10.5C42 16 48 22.6 48 32s-6 16-16.5 16H21z" fill="none" stroke="#F7F3EE" stroke-width="4.2" stroke-linejoin="round"/>
-  <path d="M27 16v32" stroke="#F7F3EE" stroke-width="2" />
-  <circle cx="51" cy="13" r="2.4" fill="#C9A87C"/>
+/** Brand logo (resources/brand/decorron-logo.svg): its paths, recoloured per use. */
+const logoPaths = [...readFileSync(resolve('resources/brand/decorron-logo.svg'), 'utf8').matchAll(/<path[^>]*\/>/g)]
+    .map(([path]) => path.replace(/ (id|class)="[^"]*"/g, ''));
+const logoSvg = (color, width) =>
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1177 624" width="${width}" fill="${color}">${logoPaths.join('')}</svg>`;
+
+/** Favicon: the logo's balloon (arc, knot and string) in white on the card's charcoal. */
+const balloon = [logoPaths[5], logoPaths[6], logoPaths[10], logoPaths[11]].join('');
+const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="261 -30 660 660">
+  <rect x="261" y="-30" width="660" height="660" rx="140" fill="#212121"/>
+  <g fill="#ffffff" stroke="#ffffff" stroke-width="16" stroke-linejoin="round">${balloon}</g>
 </svg>`;
 writeFileSync(`${pub}/favicon.svg`, faviconSvg);
 
-const sprig = `<svg width="180" height="60" viewBox="0 0 180 60" fill="none" stroke="#A6917C" stroke-width="1.2" stroke-linecap="round">
-  <path d="M4 30 C60 30 120 30 176 30"/>
-  ${[30, 55, 80, 105, 130, 155].map((x, i) => `<ellipse cx="${x}" cy="${i % 2 ? 22 : 38}" rx="9" ry="4" transform="rotate(${i % 2 ? -25 : 25} ${x} ${i % 2 ? 22 : 38})"/>`).join('')}
-</svg>`;
-
 const ogHtml = `<!doctype html><html lang="bg"><head><meta charset="utf-8"><style>${fontFaces}
   body{margin:0}
-  .og{width:1200px;height:630px;background:#f6f4ef;color:#3d3631;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;box-sizing:border-box;border:18px solid #fffdf9;outline:1px solid #e3dccf;outline-offset:-30px}
-  .wordmark{font-family:'Cormorant Garamond';font-weight:400;font-size:118px;letter-spacing:.22em;margin-right:-.22em;line-height:1;text-transform:uppercase}
-  .script{font-family:'Great Vibes';font-size:64px;color:#977f66;line-height:1.2}
-  .sub{font-family:'Manrope';font-weight:500;font-size:22px;letter-spacing:.3em;text-transform:uppercase;color:#7a6550}
+  .og{width:1200px;height:630px;background:#f6f5f2;color:#212121;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;box-sizing:border-box;border:18px solid #ffffff;outline:1px solid #e2dfd9;outline-offset:-30px}
+  .logo svg{display:block}
+  .script{font-family:'Great Vibes';font-size:52px;color:#66625c;line-height:1.2;margin-top:-6px}
+  .sub{font-family:'Manrope';font-weight:500;font-size:20px;letter-spacing:.3em;text-transform:uppercase;color:#5b5752}
 </style></head><body><div class="og">
-  <div class="wordmark">Decorron</div><div class="script">моменти, които остават</div>
+  <div class="logo">${logoSvg('#212121', 600)}</div><div class="script">моменти, които остават</div>
   <div class="sub">Декорация за събития · Велико Търново</div>
 </div></body></html>`;
 
