@@ -1,23 +1,21 @@
 @php
     $heroImages = array_slice($home->galleryItems('hero_images'), 0, 3);
+    $leadSizes = '(min-width: 48rem) 260px, 220px';
 @endphp
 @if ($heroImages)
     @push('preload')
         @inject('images', 'App\Services\ImageService')
         @php $lcpSets = $images->srcsets($heroImages[0]['path']); @endphp
         @isset($lcpSets['avif'])
-            <link rel="preload" as="image" type="image/avif" imagesrcset="{{ $lcpSets['avif'] }}" imagesizes="(min-width: 80rem) 440px, (min-width: 48rem) 38vw, 100vw" fetchpriority="high">
+            <link rel="preload" as="image" type="image/avif" imagesrcset="{{ $lcpSets['avif'] }}" imagesizes="{{ $leadSizes }}" fetchpriority="high">
         @endisset
     @endpush
 @endif
-<section class="hero" aria-labelledby="hero-title">
-    <div class="container-site">
+<section @class(['hero', 'hero--fit' => $heroImages]) aria-labelledby="hero-title">
+    <div class="container-site hero__inner">
         <div class="hero__content">
-            <p class="eyebrow" data-reveal>{{ $home->hero_tag ?: 'Велико Търново · България' }}</p>
             <h1 class="hero__title" id="hero-title" data-split>{{ $home->hero_title ?: 'Декорация, която се превръща в спомен.' }}</h1>
-            <p class="script" aria-hidden="true" data-reveal>моменти, които остават</p>
-            <p class="lead" data-reveal>{{ $home->hero_text }}</p>
-            <div class="btn-row btn-row--center" data-reveal>
+            <div class="btn-row hero__actions" data-reveal>
                 <a class="btn" href="#kontakti">{{ $home->hero_primary_label ?: 'Изпрати запитване' }} <x-glyph name="chevron" /></a>
                 <a class="link-arrow" href="{{ route('portfolio.index') }}">{{ $home->hero_secondary_label ?: 'Виж портфолиото' }}</a>
             </div>
@@ -34,7 +32,7 @@
                                     :path="$image['path']"
                                     :alt="$image['alt'] ?? ''"
                                     :eager="$i === 0"
-                                    :sizes="$i === 0 ? '(min-width: 80rem) 440px, (min-width: 48rem) 38vw, 100vw' : '(min-width: 80rem) 320px, 27vw'"
+                                    :sizes="$i === 0 ? $leadSizes : '(min-width: 48rem) 190px, 24vw'"
                                 />
                             </div>
                         </div>
