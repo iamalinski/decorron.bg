@@ -51,8 +51,6 @@ class ManageHomePage extends SingletonPage
                         ->helperText('Първата снимка е най-голямата и се зарежда приоритетно.'),
                 ]),
                 Tab::make('Секции')->schema([
-                    TextInput::make('pricing_title')->label('Цени – заглавие')->maxLength(90),
-                    Textarea::make('pricing_intro')->label('Цени – въведение')->rows(2),
                     TextInput::make('work_title')->label('Нашата работа – заглавие')->maxLength(90),
                     Textarea::make('work_intro')->label('Нашата работа – въведение')->rows(2),
                     TextInput::make('testimonials_title')->label('Отзиви – заглавие')->maxLength(90),

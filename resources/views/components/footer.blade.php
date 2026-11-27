@@ -11,23 +11,11 @@
                 <h2 class="site-footer__title">Навигация</h2>
                 <ul class="site-footer__list">
                     <li><a href="{{ route('home') }}">Начало</a></li>
-                    <li><a href="{{ route('catalogue.index') }}">Цени</a></li>
                     <li><a href="{{ route('portfolio.index') }}">Портфолио</a></li>
                     <li><a href="{{ route('home') }}#za-nas">За нас</a></li>
                     <li><a href="{{ route('contact') }}">Контакти</a></li>
                 </ul>
             </nav>
-
-            @if ($footerCategories->isNotEmpty())
-                <nav aria-label="Категории декорации">
-                    <h2 class="site-footer__title">Декорации</h2>
-                    <ul class="site-footer__list">
-                        @foreach ($footerCategories as $footerCategory)
-                            <li><a href="{{ $footerCategory->url() }}">{{ $footerCategory->name }}</a></li>
-                        @endforeach
-                    </ul>
-                </nav>
-            @endif
 
             <div>
                 <h2 class="site-footer__title">Контакти</h2>

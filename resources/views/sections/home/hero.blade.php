@@ -19,7 +19,7 @@
             <p class="lead" data-reveal>{{ $home->hero_text }}</p>
             <div class="btn-row btn-row--center" data-reveal>
                 <a class="btn" href="#kontakti">{{ $home->hero_primary_label ?: 'Изпрати запитване' }} <x-glyph name="chevron" /></a>
-                <a class="link-arrow" href="{{ route('catalogue.index') }}">{{ $home->hero_secondary_label ?: 'Виж цените' }}</a>
+                <a class="link-arrow" href="{{ route('portfolio.index') }}">{{ $home->hero_secondary_label ?: 'Виж портфолиото' }}</a>
             </div>
         </div>
 

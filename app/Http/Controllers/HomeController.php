@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\HomeContent;
-use App\Models\Product;
 use App\Models\Project;
 use App\Models\Testimonial;
 use App\Services\SchemaService;
@@ -24,7 +23,6 @@ class HomeController extends Controller
 
         return view('pages.home', [
             'home' => $home,
-            'products' => Product::query()->active()->where('is_featured', true)->with('category')->limit(6)->get(),
             'projects' => Project::query()->active()->where('is_featured', true)->with('eventType')->limit(6)->get(),
             'testimonials' => Testimonial::query()->active()->limit(3)->get(),
         ]);

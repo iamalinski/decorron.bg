@@ -7,7 +7,7 @@ function artisanCount(table) {
 }
 
 test.describe('keyboard UX', () => {
-    for (const tpl of TEMPLATES.filter((t) => ['home', 'catalogue', 'product-short', 'contacts', 'project'].includes(t.name))) {
+    for (const tpl of TEMPLATES.filter((t) => ['home', 'portfolio', 'product-short', 'contacts', 'project'].includes(t.name))) {
         test(`${tpl.name}: skip link, visible focus and logical order`, async ({ page }) => {
             await page.setViewportSize({ width: 1280, height: 800 });
             await page.goto(tpl.path, { waitUntil: 'networkidle' });
@@ -60,7 +60,7 @@ test.describe('keyboard UX', () => {
 
     test('mobile menu traps focus, closes with Esc and restores focus', async ({ page }) => {
         await page.setViewportSize({ width: 390, height: 844 });
-        await page.goto('/ceni', { waitUntil: 'networkidle' });
+        await page.goto('/kontakti', { waitUntil: 'networkidle' });
         const toggle = page.locator('[data-menu-open]');
         await expect(toggle).toHaveAttribute('aria-expanded', 'false');
         await toggle.focus();

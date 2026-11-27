@@ -119,25 +119,6 @@ class SchemaService
         return $this->add(array_filter($node, fn ($v) => $v !== null && $v !== ''));
     }
 
-    /** @param Collection<int, Product> $products */
-    public function productList(Collection $products, string $name): self
-    {
-        $this->pageType('CollectionPage');
-
-        return $this->add([
-            '@type' => 'ItemList',
-            '@id' => $this->seo->getCanonical().'#itemlist',
-            'name' => $name,
-            'numberOfItems' => $products->count(),
-            'itemListElement' => $products->values()->map(fn (Product $product, int $i) => [
-                '@type' => 'ListItem',
-                'position' => $i + 1,
-                'url' => $this->publicUrl($product->url()),
-                'name' => $product->name,
-            ])->all(),
-        ])->webPage(['mainEntity' => ['@id' => $this->seo->getCanonical().'#itemlist']]);
-    }
-
     /** @param Collection<int, Project> $projects */
     public function projectList(Collection $projects): self
     {

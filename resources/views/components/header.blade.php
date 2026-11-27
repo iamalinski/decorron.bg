@@ -2,7 +2,6 @@
     $isHome = request()->routeIs('home');
     $items = [
         ['label' => 'Начало', 'url' => route('home'), 'active' => $isHome],
-        ['label' => 'Цени', 'url' => route('catalogue.index'), 'active' => request()->routeIs('catalogue.*', 'product.*')],
         ['label' => 'Портфолио', 'url' => route('portfolio.index'), 'active' => request()->routeIs('portfolio.*')],
         ['label' => 'За нас', 'url' => $isHome ? '#za-nas' : route('home').'#za-nas', 'active' => false],
         ['label' => 'Контакти', 'url' => $isHome ? '#kontakti' : route('contact'), 'active' => request()->routeIs('contact')],

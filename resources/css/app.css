@@ -714,7 +714,7 @@ input[type='date'].field__control::-webkit-date-and-time-value { text-align: lef
 .site-footer__brand .logo__mark { height: clamp(96px, 70px + 6vw, 150px); }
 .site-footer__grid { display: grid; gap: 44px; grid-template-columns: minmax(0, 1fr); text-align: center; }
 @media (min-width: 40rem) { .site-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 64rem) { .site-footer__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .site-footer__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .site-footer__title { font-family: var(--font-sans); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold-text); margin-bottom: 14px; }
 .site-footer__list { display: grid; justify-items: center; }
 .site-footer__list a, .site-footer__list li > span { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; text-decoration: none; overflow-wrap: anywhere; font-size: 1.1rem; }

@@ -79,12 +79,15 @@
                            value="{{ old('place') }}" @if ($err('place')) aria-invalid="true" aria-describedby="greshka-place" @endif>
                     @error('place')<p class="field__error" id="greshka-place"><x-glyph name="alert" />{{ $message }}</p>@enderror
                 </div>
-                <div @class(['field', 'field--invalid' => $err('product')])>
-                    <label class="field__label" for="f-product">Продукт</label>
-                    <input class="field__control" id="f-product" name="product" type="text" maxlength="190" autocomplete="off"
-                           value="{{ old('product', $product?->name) }}" @if ($err('product')) aria-invalid="true" aria-describedby="greshka-product" @endif>
-                    @error('product')<p class="field__error" id="greshka-product"><x-glyph name="alert" />{{ $message }}</p>@enderror
-                </div>
+                {{-- Only shown when the visitor comes from a product page (QR code in the printed catalogue). --}}
+                @if ($product || filled(old('product')))
+                    <div @class(['field', 'field--invalid' => $err('product')])>
+                        <label class="field__label" for="f-product">Продукт</label>
+                        <input class="field__control" id="f-product" name="product" type="text" maxlength="190" autocomplete="off"
+                               value="{{ old('product', $product?->name) }}" @if ($err('product')) aria-invalid="true" aria-describedby="greshka-product" @endif>
+                        @error('product')<p class="field__error" id="greshka-product"><x-glyph name="alert" />{{ $message }}</p>@enderror
+                    </div>
+                @endif
             </div>
 
             <div @class(['field', 'field--invalid' => $err('message')])>

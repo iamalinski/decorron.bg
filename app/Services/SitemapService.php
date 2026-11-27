@@ -2,9 +2,7 @@
 
 namespace App\Services;
 
-use App\Models\Category;
 use App\Models\HomeContent;
-use App\Models\Product;
 use App\Models\Project;
 use App\Models\SiteSetting;
 use Illuminate\Support\Carbon;
@@ -36,36 +34,16 @@ class SitemapService
     {
         $sitemap = Sitemap::create();
 
-        $products = Product::query()->active()->with('category')->get();
-        $categories = Category::query()->active()->get();
         $projects = Project::query()->active()->get();
 
         $latest = fn (...$dates) => collect($dates)->flatten()->filter()->max() ?? Carbon::now();
 
         $home = HomeContent::current();
-        $homeUrl = $this->url(route('home'), $latest($home->updated_at, $products->max('updated_at'), $projects->max('updated_at')));
+        $homeUrl = $this->url(route('home'), $latest($home->updated_at, $projects->max('updated_at')));
         foreach ($home->galleryItems('hero_images') as $image) {
             $this->addImage($homeUrl, $image['path'], $image['alt'] ?? '');
         }
         $sitemap->add($homeUrl->setPriority(1.0));
-
-        $sitemap->add($this->url(route('catalogue.index'), $latest($products->max('updated_at'), $categories->max('updated_at')))->setPriority(0.9));
-
-        foreach ($categories as $category) {
-            $url = $this->url($category->url(), $latest($category->updated_at, $products->where('category_id', $category->id)->max('updated_at')));
-            if ($category->image) {
-                $this->addImage($url, $category->image, $category->image_alt ?: $category->name);
-            }
-            $sitemap->add($url->setPriority(0.8));
-        }
-
-        foreach ($products as $product) {
-            $url = $this->url($product->url(), $product->updated_at);
-            foreach ($product->galleryItems() as $image) {
-                $this->addImage($url, $image['path'], $image['alt'] ?? $product->name);
-            }
-            $sitemap->add($url->setPriority(0.7));
-        }
 
         $sitemap->add($this->url(route('portfolio.index'), $latest($projects->max('updated_at')))->setPriority(0.8));
 

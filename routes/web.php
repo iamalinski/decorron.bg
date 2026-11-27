@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\CatalogueController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PolicyController;
@@ -11,8 +10,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
 
-Route::get('/ceni', [CatalogueController::class, 'index'])->name('catalogue.index');
-Route::get('/ceni/{slug}', [CatalogueController::class, 'category'])->name('catalogue.category');
+// Product pages are not linked from the site: clients reach them from the QR codes in the printed catalogue.
 Route::get('/produkt/{slug}', [ProductController::class, 'show'])->name('product.show');
 
 Route::get('/portfolio', [PortfolioController::class, 'index'])->name('portfolio.index');

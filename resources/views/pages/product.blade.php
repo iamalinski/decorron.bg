@@ -8,7 +8,7 @@
             <x-gallery :items="$product->galleryItems()" layout="product" label="Снимки на {{ $product->name }}" :eager-first="true" />
 
             <div class="product__info">
-                <p class="eyebrow"><a href="{{ $product->category->url() }}">{{ $product->category->name }}</a></p>
+                <p class="eyebrow">{{ $product->category->name }}</p>
                 <h1 class="break-anywhere" data-split>{{ $product->name }}</h1>
                 <div class="divider" aria-hidden="true" data-reveal><x-glyph name="sparkle" /></div>
 
@@ -66,9 +66,6 @@
                     @foreach ($related as $item)
                         <x-product-card :product="$item" :show-category="false" />
                     @endforeach
-                </div>
-                <div class="btn-row btn-row--center" style="margin-top: clamp(56px, 7vw, 88px)">
-                    <a class="round-link" href="{{ $product->category->url() }}"><span class="round-link__circle" aria-hidden="true"><x-glyph name="arrow-up-right" /></span><span class="round-link__label">Всички от „{{ $product->category->name }}“</span></a>
                 </div>
             </div>
         </section>

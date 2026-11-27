@@ -33,7 +33,7 @@
         <p>Съжаляваме, нещо се обърка от наша страна. Опитайте отново след малко или се свържете с нас на office.decorron@gmail.com.</p>
         <div class="row">
             <a class="btn" href="/">Към началната страница</a>
-            <a class="btn btn--o" href="/ceni">Виж цените</a>
+            <a class="btn btn--o" href="/portfolio">Виж портфолиото</a>
         </div>
     </main>
 </body>

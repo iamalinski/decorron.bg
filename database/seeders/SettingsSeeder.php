@@ -15,7 +15,7 @@ class SettingsSeeder extends Seeder
             // PLACEHOLDER: real phone number unknown – edit in Admin → Настройки.
             'phone' => '+359 888 000 000',
             'seo_title' => 'Декорация за събития във Велико Търново | Decorron',
-            'seo_description' => 'Decorron създава декорация за рождени дни, кръщенета, сватби и корпоративни събития във Велико Търново. Балонни арки, фото кътове и украса с цени в евро.',
+            'seo_description' => 'Decorron създава декорация за рождени дни, кръщенета, сватби и корпоративни събития във Велико Търново. Балонни арки, фото кътове и украса, създадени с внимание към всеки детайл.',
             // PLACEHOLDER: legal texts must be reviewed by the client before launch.
             'privacy_policy' => $this->privacyPolicy(),
             'cookie_policy' => $this->cookiePolicy(),

@@ -33,11 +33,6 @@ class Category extends Model
         return $query->where('is_active', true)->orderBy('sort_order')->orderBy('name');
     }
 
-    public function url(): string
-    {
-        return route('catalogue.category', $this->slug);
-    }
-
     public function imageColumns(): array
     {
         return ['image', 'og_image'];

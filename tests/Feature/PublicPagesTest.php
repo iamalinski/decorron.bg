@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Models\Category;
 use App\Models\Product;
 use App\Models\Project;
 use PHPUnit\Framework\Attributes\Test;
@@ -14,15 +13,10 @@ class PublicPagesTest extends SeededTestCase
      */
     private function pages(): array
     {
-        $product = Product::query()->where('price_type', 'range')->firstOrFail();
         $project = Project::query()->firstOrFail();
-        $category = Category::query()->firstOrFail();
 
         return [
             'home' => ['url' => '/', 'types' => ['Organization', 'WebSite', 'WebPage', 'LocalBusiness']],
-            'catalogue' => ['url' => '/ceni', 'types' => ['Organization', 'WebSite', 'CollectionPage', 'ItemList', 'BreadcrumbList']],
-            'category' => ['url' => '/ceni/'.$category->slug, 'types' => ['CollectionPage', 'ItemList', 'BreadcrumbList']],
-            'product' => ['url' => '/produkt/'.$product->slug, 'types' => ['WebPage', 'Product', 'BreadcrumbList']],
             'portfolio' => ['url' => '/portfolio', 'types' => ['CollectionPage', 'ItemList', 'BreadcrumbList']],
             'project' => ['url' => '/portfolio/'.$project->slug, 'types' => ['WebPage', 'CreativeWork', 'BreadcrumbList']],
             'contact' => ['url' => '/kontakti', 'types' => ['ContactPage', 'BreadcrumbList']],
@@ -100,15 +94,45 @@ class PublicPagesTest extends SeededTestCase
     }
 
     #[Test]
+    public function the_price_list_is_not_part_of_the_public_site(): void
+    {
+        $this->get('/ceni')->assertNotFound();
+        $this->get('/ceni/svatba')->assertNotFound();
+
+        foreach (['/', '/portfolio', '/portfolio/'.Project::query()->firstOrFail()->slug, '/kontakti', '/nyama-takava-stranitsa'] as $url) {
+            $html = $this->get($url)->getContent();
+            $this->assertStringNotContainsString('/ceni', $html, $url);
+            $this->assertStringNotContainsString('/produkt/', $html, $url);
+            $this->assertDoesNotMatchRegularExpression('/(?<!\p{L})цени(?!\p{L})/u', mb_strtolower(strip_tags($html)), $url);
+        }
+
+        $this->get('/kontakti')->assertDontSee('id="f-product"', false);
+    }
+
+    #[Test]
+    public function product_pages_stay_reachable_by_url_but_are_not_indexed(): void
+    {
+        $product = Product::query()->where('price_type', 'range')->firstOrFail();
+
+        $html = $this->get('/produkt/'.$product->slug)->assertOk()->getContent();
+        $meta = $this->meta($html);
+
+        $this->assertSame(1, $meta['h1']);
+        $this->assertSame('noindex, follow', $meta['robots']);
+        $this->assertSame('https://decorron.bg/produkt/'.$product->slug, $meta['canonical']);
+        $this->assertContains('Product', $this->schemaTypes($html));
+        $this->assertStringNotContainsString('/ceni', $html);
+    }
+
+    #[Test]
     public function prices_use_bulgarian_euro_format(): void
     {
-        $html = $this->get('/ceni/svatba')->getContent();
-        $this->assertStringContainsString("450\u{00A0}–\u{00A0}1\u{00A0}250\u{00A0}€", $html);
-        $this->assertStringContainsString('По запитване', $html);
+        $label = fn (string $slug) => $this->get('/produkt/'.$slug)->getContent();
 
-        $html = $this->get('/ceni/balonna-dekoratsia')->getContent();
-        $this->assertStringContainsString("29,90\u{00A0}€", $html);
-        $this->assertStringContainsString("от\u{00A0}120\u{00A0}€", $html);
+        $this->assertStringContainsString("450\u{00A0}–\u{00A0}1\u{00A0}250\u{00A0}€", $label('svatbena-arka-za-iznesen-ritual'));
+        $this->assertStringContainsString('По запитване', $label('palna-svatbena-dekoratsia-na-zala'));
+        $this->assertStringContainsString("29,90\u{00A0}€", $label('baloni-s-heliy-komplekt-ot-10'));
+        $this->assertStringContainsString("от\u{00A0}120\u{00A0}€", $label('organichna-balonna-girlyanda'));
     }
 
     #[Test]
@@ -118,11 +142,6 @@ class PublicPagesTest extends SeededTestCase
         $this->assertSame('https://decorron.bg/portfolio', $meta['canonical']);
         $this->assertSame('noindex, follow', $meta['robots']);
 
-        $meta = $this->meta($this->get('/ceni?page=2')->assertOk()->getContent());
-        $this->assertSame('https://decorron.bg/ceni?page=2', $meta['canonical']);
-        $this->assertStringStartsWith('index', $meta['robots']);
-
-        $this->get('/ceni?page=50')->assertNotFound();
         $this->get('/portfolio?tip=nyama')->assertNotFound();
     }
 
@@ -133,9 +152,9 @@ class PublicPagesTest extends SeededTestCase
         $product->update(['is_active' => false]);
         $this->get($product->url())->assertNotFound();
 
-        $category = Category::query()->first();
-        $category->update(['is_active' => false]);
-        $this->get($category->url())->assertNotFound();
+        $other = Product::query()->whereKeyNot($product->getKey())->first();
+        $other->category->update(['is_active' => false]);
+        $this->get($other->url())->assertNotFound();
     }
 
     #[Test]
@@ -155,7 +174,8 @@ class PublicPagesTest extends SeededTestCase
         $response->assertNotFound();
         $response->assertSee('Тази страница не е намерена');
         $response->assertSee('noindex', false);
-        $response->assertSee('/ceni', false);
+        $response->assertSee('/portfolio', false);
+        $response->assertDontSee('/ceni', false);
     }
 
     #[Test]

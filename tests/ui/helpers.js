@@ -3,8 +3,6 @@
  */
 export const TEMPLATES = [
     { name: 'home', path: '/' },
-    { name: 'catalogue', path: '/ceni' },
-    { name: 'category', path: '/ceni/balonna-dekoratsia' },
     { name: 'product-long', path: '/produkt/test-dalag-produkt' },
     { name: 'product-short', path: '/produkt/balonen-buket-za-masa' },
     { name: 'portfolio', path: '/portfolio' },

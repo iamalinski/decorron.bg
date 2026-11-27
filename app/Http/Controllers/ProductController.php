@@ -23,11 +23,8 @@ class ProductController extends Controller
             ->description($product->meta_description ?: $this->fallbackDescription($product))
             ->image($product->og_image ?: $product->mainImage()['path'] ?? null)
             ->type('product')
-            ->breadcrumbs([
-                ['name' => 'Цени', 'url' => route('catalogue.index')],
-                ['name' => $product->category->name, 'url' => $product->category->url()],
-                ['name' => $product->name, 'url' => $product->url()],
-            ]);
+            // Reached only from the QR codes in the printed catalogue, so kept out of search engines.
+            ->noindex();
 
         $schema->product($product);
 

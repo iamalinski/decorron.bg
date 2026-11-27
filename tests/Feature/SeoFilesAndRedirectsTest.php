@@ -14,28 +14,26 @@ class SeoFilesAndRedirectsTest extends SeededTestCase
     #[Test]
     public function sitemap_lists_active_items_with_images_only(): void
     {
-        $inactive = Product::query()->first();
+        $inactive = Project::query()->first();
         $inactive->update(['is_active' => false]);
 
         $xml = $this->get('/sitemap.xml')->assertOk()->assertHeader('Content-Type', 'application/xml; charset=UTF-8')->getContent();
 
         $this->assertNotFalse(simplexml_load_string($xml), 'sitemap is valid XML');
         $this->assertStringContainsString('<loc>https://decorron.bg/</loc>', $xml);
-        $this->assertStringContainsString('<loc>https://decorron.bg/ceni</loc>', $xml);
+        $this->assertStringContainsString('<loc>https://decorron.bg/portfolio</loc>', $xml);
         $this->assertStringContainsString('<loc>https://decorron.bg/kontakti</loc>', $xml);
         $this->assertStringContainsString('<image:image>', $xml);
         $this->assertStringContainsString('<lastmod>', $xml);
 
-        foreach (Product::query()->active()->get() as $product) {
-            $this->assertStringContainsString('https://decorron.bg/produkt/'.$product->slug.'</loc>', $xml);
-        }
-        foreach (Category::query()->active()->get() as $category) {
-            $this->assertStringContainsString('https://decorron.bg/ceni/'.$category->slug.'</loc>', $xml);
-        }
         foreach (Project::query()->active()->get() as $project) {
             $this->assertStringContainsString('https://decorron.bg/portfolio/'.$project->slug.'</loc>', $xml);
         }
-        $this->assertStringNotContainsString('/produkt/'.$inactive->slug.'</loc>', $xml);
+        $this->assertStringNotContainsString('/portfolio/'.$inactive->slug.'</loc>', $xml);
+
+        // The price list is reached only through the printed catalogue's QR codes.
+        $this->assertStringNotContainsString('/ceni', $xml);
+        $this->assertStringNotContainsString('/produkt/', $xml);
     }
 
     #[Test]
@@ -52,7 +50,6 @@ class SeoFilesAndRedirectsTest extends SeededTestCase
     public function unknown_urls_return_404(): void
     {
         $this->get('/produkt/nyama-takav')->assertNotFound();
-        $this->get('/ceni/nyama-takava')->assertNotFound();
         $this->get('/portfolio/nyama-takav')->assertNotFound();
     }
 
@@ -66,11 +63,6 @@ class SeoFilesAndRedirectsTest extends SeededTestCase
         $this->get('/produkt/'.$old)->assertStatus(301)->assertRedirect('http://decorron.bg.test/produkt/nov-adres-na-produkta');
         $this->get('/produkt/nov-adres-na-produkta')->assertOk();
 
-        $category = Category::query()->first();
-        $oldCategory = $category->slug;
-        $category->update(['slug' => 'nova-kategoria']);
-        $this->get('/ceni/'.$oldCategory)->assertStatus(301);
-
         $project = Project::query()->first();
         $oldProject = $project->slug;
         $project->update(['slug' => 'nov-proekt']);
@@ -83,13 +75,13 @@ class SeoFilesAndRedirectsTest extends SeededTestCase
         // The test client strips trailing slashes, so the kernel is called directly.
         $kernel = $this->app->make(Kernel::class);
 
-        $response = $kernel->handle(Request::create('http://decorron.bg.test/ceni/', 'GET'));
+        $response = $kernel->handle(Request::create('http://decorron.bg.test/portfolio/', 'GET'));
         $this->assertSame(301, $response->getStatusCode());
-        $this->assertSame('http://decorron.bg.test/ceni', $response->headers->get('Location'));
+        $this->assertSame('http://decorron.bg.test/portfolio', $response->headers->get('Location'));
 
-        $response = $kernel->handle(Request::create('http://decorron.bg.test/CENI/Svatba', 'GET'));
+        $response = $kernel->handle(Request::create('http://decorron.bg.test/PORTFOLIO/Proekt', 'GET'));
         $this->assertSame(301, $response->getStatusCode());
-        $this->assertSame('http://decorron.bg.test/ceni/svatba', $response->headers->get('Location'));
+        $this->assertSame('http://decorron.bg.test/portfolio/proekt', $response->headers->get('Location'));
     }
 
     #[Test]
@@ -97,9 +89,9 @@ class SeoFilesAndRedirectsTest extends SeededTestCase
     {
         config(['decorron.force_canonical' => true]);
 
-        $this->get('http://www.decorron.bg/ceni?page=2')
+        $this->get('http://www.decorron.bg/portfolio?page=2')
             ->assertStatus(301)
-            ->assertRedirect('https://decorron.bg/ceni?page=2');
+            ->assertRedirect('https://decorron.bg/portfolio?page=2');
 
         $this->get('http://decorron.bg/portfolio')
             ->assertStatus(301)

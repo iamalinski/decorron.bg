@@ -63,13 +63,10 @@ class ProductResource extends Resource
                         ->required()
                         ->searchable()
                         ->preload(),
-                    Grid::make(2)->schema([
-                        Toggle::make('is_featured')->label('Показвай на началната страница')->inline(false),
-                        Toggle::make('is_active')->label('Активен')->default(true)->inline(false),
-                    ]),
+                    Toggle::make('is_active')->label('Активен')->default(true)->inline(false),
                     Textarea::make('short_description')
                         ->label('Кратко описание')
-                        ->helperText('1 изречение за картата в каталога (до 160 символа).')
+                        ->helperText('1 изречение, показва се под заглавието и в „Може да харесате още“ (до 160 символа).')
                         ->rows(2)
                         ->maxLength(200)
                         ->columnSpanFull(),
@@ -154,13 +151,11 @@ class ProductResource extends Resource
                 TextColumn::make('name')->label('Име')->searchable()->sortable()->wrap(),
                 TextColumn::make('category.name')->label('Категория')->sortable(),
                 TextColumn::make('price_label')->label('Цена')->state(fn (Product $record) => $record->priceLabel()),
-                IconColumn::make('is_featured')->label('Начална')->boolean(),
                 IconColumn::make('is_active')->label('Активен')->boolean(),
             ])
             ->filters([
                 SelectFilter::make('category_id')->label('Категория')->relationship('category', 'name'),
                 SelectFilter::make('price_type')->label('Вид цена')->options(PriceType::class),
-                TernaryFilter::make('is_featured')->label('На началната страница'),
                 TernaryFilter::make('is_active')->label('Активен'),
             ])
             ->recordActions([

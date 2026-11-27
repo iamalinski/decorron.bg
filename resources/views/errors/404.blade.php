@@ -1,7 +1,7 @@
 @php
     app(\App\Services\SeoService::class)
         ->title('Страницата не е намерена')
-        ->description('Страницата, която търсите, не съществува или е преместена. Разгледайте цените и портфолиото на Decorron.')
+        ->description('Страницата, която търсите, не съществува или е преместена. Разгледайте портфолиото на Decorron.')
         ->noindex();
 @endphp
 @extends('layouts.app')
@@ -14,7 +14,7 @@
             <p class="lead">Възможно е адресът да е променен или страницата да е премахната. Ето откъде можете да продължите:</p>
             <div class="btn-row">
                 <a class="btn" href="{{ route('home') }}">Към началната страница</a>
-                <a class="btn btn--outline" href="{{ route('catalogue.index') }}">Виж цените</a>
+                <a class="btn btn--outline" href="{{ route('portfolio.index') }}">Виж портфолиото</a>
             </div>
         </div>
     </section>

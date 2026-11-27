@@ -82,7 +82,7 @@ test.describe('fonts, accessibility and SEO', () => {
 });
 
 test.describe('motion safety', () => {
-    for (const tpl of TEMPLATES.filter((t) => ['home', 'catalogue', 'product-short', 'project'].includes(t.name))) {
+    for (const tpl of TEMPLATES.filter((t) => ['home', 'portfolio', 'product-short', 'project'].includes(t.name))) {
         test(`${tpl.name}: reduced motion shows everything immediately`, async ({ browser }) => {
             const context = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1280, height: 800 } });
             const page = await context.newPage();
