@@ -58,19 +58,6 @@
         </div>
     </article>
 
-    @if ($projects->isNotEmpty())
-        <section class="section section--tight" aria-labelledby="v-proekti">
-            <div class="container-site">
-                <x-section-heading script="в реални събития" eyebrow="Портфолио" title="Тази декорация в наши проекти" id="v-proekti" />
-                <div class="grid-cards">
-                    @foreach ($projects as $project)
-                        <x-project-card :project="$project" />
-                    @endforeach
-                </div>
-            </div>
-        </section>
-    @endif
-
     @if ($related->isNotEmpty())
         <section class="section section--linen" aria-labelledby="podobni">
             <div class="container-site">

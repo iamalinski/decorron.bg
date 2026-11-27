@@ -55,19 +55,6 @@
         </div>
     </article>
 
-    @if ($relatedProducts->isNotEmpty())
-        <section class="section section--linen" aria-labelledby="izpolzvani">
-            <div class="container-site">
-                <x-section-heading script="използвани в проекта" eyebrow="Цени" title="Декорации от този проект" id="izpolzvani" />
-                <div class="grid-cards">
-                    @foreach ($relatedProducts as $product)
-                        <x-product-card :product="$product" />
-                    @endforeach
-                </div>
-            </div>
-        </section>
-    @endif
-
     <section class="section section--tight">
         <div class="container-site">
             @if ($previous || $next)

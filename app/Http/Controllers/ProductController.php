@@ -16,7 +16,7 @@ class ProductController extends Controller
         if (is_string($product)) {
             return redirect()->to($product, 301);
         }
-        $product->load('category', 'projects');
+        $product->load('category');
         abort_unless($product->is_active && $product->category?->is_active, 404);
 
         $seo->title($product->meta_title ?: $product->name.' – '.$product->category->name)
@@ -41,7 +41,6 @@ class ProductController extends Controller
         return view('pages.product', [
             'product' => $product,
             'related' => $related,
-            'projects' => $product->projects()->active()->limit(3)->get(),
         ]);
     }
 

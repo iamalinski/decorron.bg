@@ -46,7 +46,7 @@ class PortfolioController extends Controller
             return redirect()->to($project, 301);
         }
         abort_unless($project->is_active, 404);
-        $project->load('eventType', 'products.category');
+        $project->load('eventType');
 
         $seo->title($project->meta_title ?: $project->title)
             ->description($project->meta_description ?: rtrim((string) ($project->excerpt ?: strip_tags((string) $project->description)), '.').'. '.($project->eventType?->name ?? 'Декорация').' с декорация от Decorron, Велико Търново.')
@@ -66,7 +66,6 @@ class PortfolioController extends Controller
             'project' => $project,
             'previous' => $index !== false && $index > 0 ? $ordered[$index - 1] : null,
             'next' => $index !== false && $index < $ordered->count() - 1 ? $ordered[$index + 1] : null,
-            'relatedProducts' => $project->products->where('is_active', true)->values(),
         ]);
     }
 }

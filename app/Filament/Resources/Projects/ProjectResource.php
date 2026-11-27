@@ -74,14 +74,6 @@ class ProjectResource extends Resource
                         ->label('История на проекта')
                         ->toolbarButtons(['bold', 'italic', 'link', 'bulletList', 'h2', 'h3', 'undo', 'redo'])
                         ->columnSpanFull(),
-                    Select::make('products')
-                        ->label('Използвани продукти')
-                        ->helperText('Показват се на страницата на проекта като вътрешни връзки към каталога.')
-                        ->relationship('products', 'name')
-                        ->multiple()
-                        ->searchable()
-                        ->preload()
-                        ->columnSpanFull(),
                     Grid::make(3)->columnSpanFull()->schema([
                         Toggle::make('is_featured')->label('Показвай на началната страница')->inline(false),
                         Toggle::make('is_active')->label('Активен')->default(true)->inline(false),
