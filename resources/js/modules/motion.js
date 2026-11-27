@@ -1,15 +1,18 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ScrollSmoother } from 'gsap/ScrollSmoother';
+import { initHeroOverlap } from './hero-overlap';
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 
 /**
- * Light smooth scrolling (GSAP ScrollSmoother) for desktop devices with a fine pointer.
+ * Light smooth scrolling (GSAP ScrollSmoother) for desktop devices with a fine pointer,
+ * followed by the scroll effects that need it to exist first (the home hero overlap).
  * Loaded on demand from app.js; reveal animations live in reveal.js (CSS transitions).
  */
 export function initMotion() {
     initSmoother();
+    initHeroOverlap();
 }
 
 function initSmoother() {
@@ -84,6 +87,7 @@ function initSmoother() {
         html.style.scrollBehavior = 'auto';
         window.scrollTo({ top: y, behavior: 'instant' });
         html.style.scrollBehavior = '';
+        initHeroOverlap();
         ScrollTrigger.refresh();
     };
 
