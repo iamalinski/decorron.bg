@@ -5,7 +5,9 @@ import { initConsent } from './modules/consent';
 import { initFilterNav } from './modules/filter-nav';
 import { initVideos } from './modules/video';
 import { initReveal } from './modules/reveal';
+import { initHeader } from './modules/header';
 
+initHeader();
 initReveal();
 initMenu();
 initLightbox();
@@ -21,16 +23,8 @@ const wantsSmoother = html.dataset.smooth === '1'
     && html.classList.contains('motion-ok')
     && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-// Home page hero overlap (GSAP ScrollTrigger) also runs on touch devices when motion is allowed.
-const wantsHeroOverlap = html.classList.contains('motion-ok') && document.querySelector('.section--over-hero');
-
-const onLoad = (callback) => {
-    if (document.readyState === 'complete') callback();
-    else window.addEventListener('load', callback, { once: true });
-};
-
 if (wantsSmoother) {
-    onLoad(() => import('./modules/motion').then(({ initMotion }) => initMotion()).catch(() => {}));
-} else if (wantsHeroOverlap) {
-    onLoad(() => import('./modules/hero-overlap').then(({ initHeroOverlap }) => initHeroOverlap()).catch(() => {}));
+    const start = () => import('./modules/motion').then(({ initMotion }) => initMotion()).catch(() => {});
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
 }

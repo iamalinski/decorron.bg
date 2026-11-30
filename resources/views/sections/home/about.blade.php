@@ -1,7 +1,7 @@
 @php
     $roman = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 @endphp
-<section class="section section--paper-deep" id="za-nas" aria-labelledby="za-nas-zaglavie">
+<section class="section" id="za-nas" aria-labelledby="za-nas-zaglavie">
     <x-ornament name="sprig" class="ornament--corner ornament--hide-sm" style="left: 2%; bottom: 48px; width: 200px;" />
     <div class="container-site">
         <div class="about__grid">
@@ -46,7 +46,7 @@
 </section>
 
 @if (! empty($home->process) || $testimonials->isNotEmpty())
-    <section class="section section--linen" aria-labelledby="protses-zaglavie">
+    <section class="section surface-dark" aria-labelledby="protses-zaglavie">
         <div class="container-site">
             @if (! empty($home->process))
                 <x-section-heading script="стъпка по стъпка" eyebrow="Как работим" :title="$home->process_title ?: 'От идеята до последния балон'" id="protses-zaglavie" />

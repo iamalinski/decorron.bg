@@ -1,4 +1,4 @@
-<section class="section section--over-hero" id="rabota" aria-labelledby="rabota-zaglavie">
+<section class="section" id="rabota" aria-labelledby="rabota-zaglavie">
     <div class="container-site">
         <x-section-heading script="истории в детайли" eyebrow="Нашата работа" :title="$home->work_title ?: 'Събития, които подредихме'" id="rabota-zaglavie">
             {{ $home->work_intro }}

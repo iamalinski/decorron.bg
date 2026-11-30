@@ -1,7 +1,7 @@
-<footer class="site-footer" id="dolu">
+<footer class="site-footer surface-dark" id="dolu">
     <div class="container-site">
         <div class="site-footer__brand">
-            <x-logo :tagline="false" />
+            <x-logo variant="light" :tagline="false" />
             <p class="script" aria-hidden="true">моменти, които остават</p>
             <p class="text-soft" style="max-width: 34rem">{{ $settings->tagline ?: 'Декорация за събития, създадена с внимание към всеки детайл.' }}</p>
         </div>

@@ -59,7 +59,7 @@
     </article>
 
     @if ($related->isNotEmpty())
-        <section class="section section--linen" aria-labelledby="podobni">
+        <section class="section section--rule" aria-labelledby="podobni">
             <div class="container-site">
                 <x-section-heading script="още идеи" :eyebrow="$product->category->name" title="Може да харесате още" id="podobni" />
                 <div class="grid-cards">

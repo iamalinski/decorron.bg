@@ -167,7 +167,8 @@ test.describe('sticky header and anchors', () => {
         const context = await browser.newContext({ reducedMotion: 'no-preference', viewport: { width: 1440, height: 900 } });
         const page = await context.newPage();
         await page.goto('/', { waitUntil: 'networkidle' });
-        await page.locator('main').click({ position: { x: 5, y: 5 } });
+        // The home hero starts under the fixed (transparent) header, so click an empty spot below it.
+        await page.locator('main').click({ position: { x: 5, y: 200 } });
         await page.keyboard.press('PageDown');
         await page.waitForTimeout(1200);
         const afterPageDown = await page.evaluate(() => window.scrollY);

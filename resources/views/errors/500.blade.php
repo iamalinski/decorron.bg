@@ -13,7 +13,7 @@
         @font-face { font-family: 'Cormorant Garamond'; font-weight: 500; font-display: swap; src: url('/fonts/cormorant-garamond-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
         * { box-sizing: border-box; margin: 0; }
         body { min-height: 100svh; display: grid; grid-template-rows: auto 1fr; background: #f6f5f2; color: #3a3836; font: 17px/1.65 'Manrope', Arial, sans-serif; }
-        header { background: #f6f5f2; color: #212121; border-bottom: 1px solid #e2dfd9; padding: 18px max(16px, 4vw); }
+        header { background: #ffffff; color: #212121; border-bottom: 1px solid #e2dfd9; padding: 18px max(16px, 4vw); }
         header a { color: inherit; text-decoration: none; display: inline-block; }
         main { display: grid; align-content: center; gap: 24px; width: 100%; max-width: 760px; margin: 0 auto; padding: 64px max(16px, 4vw); }
         .code { font: 500 clamp(4.5rem, 3rem + 6vw, 8rem)/1 "Cormorant Garamond", Georgia, serif; color: #5b5752; }

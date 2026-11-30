@@ -41,7 +41,7 @@
     <link rel="icon" href="{{ asset('favicon-32.png') }}" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
     <link rel="manifest" href="{{ asset('site.webmanifest') }}">
-    <meta name="theme-color" content="#f6f5f2">
+    <meta name="theme-color" content="#ffffff">
 
     @stack('preload')
 
@@ -63,7 +63,11 @@
 
     <div id="smooth-wrapper">
         <div id="smooth-content">
-            <div class="header-spacer" aria-hidden="true"></div>
+            {{-- Pages with a full-screen hero let the transparent header sit over it. --}}
+            @hasSection('header_overlay')
+            @else
+                <div class="header-spacer" aria-hidden="true"></div>
+            @endif
             <main id="sadarzhanie" tabindex="-1">
                 @yield('content')
             </main>
