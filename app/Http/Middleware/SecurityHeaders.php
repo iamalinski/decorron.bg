@@ -81,14 +81,16 @@ class SecurityHeaders
             $script[] = 'https://challenges.cloudflare.com';
         }
 
-        $style = ["'self'", "'unsafe-inline'"];
+        $style = ["'self'", "'unsafe-inline'", "http://127.0.0.1:5173"];
+
+        $font = ["'self'", "http://127.0.0.1:5173"];
 
         return implode('; ', [
             "default-src 'self'",
             'script-src '.implode(' ', array_unique($script)),
             'style-src '.implode(' ', $style),
             'img-src '.implode(' ', array_unique($img)),
-            "font-src 'self'",
+            'font-src '.implode(' ', $font),
             'connect-src '.implode(' ', array_unique($connect)),
             'frame-src '.implode(' ', $frame),
             "object-src 'none'",
