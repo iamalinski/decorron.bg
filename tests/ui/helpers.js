@@ -96,6 +96,12 @@ export async function scrollThrough(page) {
                 .map((img) => new Promise((r) => { img.addEventListener('load', r, { once: true }); img.addEventListener('error', r, { once: true }); setTimeout(r, 4000); })),
         );
         window.scrollTo({ top: 0, behavior: 'instant' });
+        // Let scroll-driven transitions (header colours, reveals) settle so checks never see mid-fade colours.
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        await Promise.race([
+            Promise.all(document.getAnimations().filter((a) => a.effect?.getTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {}))),
+            new Promise((r) => setTimeout(r, 3000)),
+        ]);
     });
 }
 

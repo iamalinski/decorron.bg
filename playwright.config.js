@@ -7,6 +7,7 @@ import { defineConfig } from '@playwright/test';
  *   npm run test:ui
  */
 const port = Number(process.env.UI_PORT || 8010);
+const baseURL = process.env.UI_BASE_URL || `http://127.0.0.1:${port}`;
 
 export default defineConfig({
     testDir: './tests/ui',
@@ -19,7 +20,9 @@ export default defineConfig({
     globalSetup: './tests/ui/global-setup.js',
     globalTeardown: './tests/ui/global-teardown.js',
     use: {
-        baseURL: process.env.UI_BASE_URL || `http://127.0.0.1:${port}`,
+        baseURL,
+        // Visitors who already answered the cookie banner; the banner itself is tested in interaction.spec.js.
+        storageState: { cookies: [], origins: [{ origin: new URL(baseURL).origin, localStorage: [{ name: 'decorron-consent', value: 'rejected' }] }] },
         locale: 'bg-BG',
         trace: 'retain-on-failure',
     },

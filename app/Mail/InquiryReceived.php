@@ -4,7 +4,6 @@ namespace App\Mail;
 
 use App\Models\Inquiry;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Content;
@@ -14,7 +13,7 @@ use Illuminate\Queue\SerializesModels;
 /**
  * Notification to the studio about a new inquiry.
  */
-class InquiryReceived extends Mailable implements ShouldQueue
+class InquiryReceived extends Mailable
 {
     use Queueable, SerializesModels;
 

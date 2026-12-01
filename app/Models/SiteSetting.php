@@ -46,9 +46,11 @@ class SiteSetting extends Model
             $attributes = [];
         }
 
+        // forceFill: the guarded check would ask the database for the column list,
+        // which fails again when the database is the reason we are falling back.
         return static::$memo = is_array($attributes) && $attributes !== []
             ? (new static)->newFromBuilder($attributes)
-            : new static(static::defaults());
+            : (new static)->forceFill(static::defaults());
     }
 
     public static function flushCache(): void
@@ -66,9 +68,9 @@ class SiteSetting extends Model
     public static function defaults(): array
     {
         return [
-            'email' => 'office.decorron@gmail.com',
-            'notification_email' => 'office.decorron@gmail.com',
-            'phone' => '+359 888 000 000',
+            'email' => 'office@decorron.bg',
+            'notification_email' => 'office@decorron.bg',
+            'phone' => '+359 897 868 360',
             'city' => 'Велико Търново',
             'region' => 'Велико Търново',
             'working_hours' => 'Понеделник – събота, 10:00 – 19:00',

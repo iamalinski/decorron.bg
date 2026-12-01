@@ -62,8 +62,13 @@ class SecurityHeaders
             $connect[] = str_replace(['http://', 'https://'], ['ws://', 'wss://'], $hot);
         }
 
-        if ($settings->ga4_id) {
+        if ($settings->gtm_id || $settings->ga4_id) {
             $script[] = 'https://www.googletagmanager.com';
+            $script[] = 'https://*.googletagmanager.com';
+            $connect[] = 'https://*.googletagmanager.com';
+            $connect[] = 'https://*.google.com';
+            $img[] = 'https://*.google.com';
+            $frame[] = 'https://www.googletagmanager.com';
             $connect[] = 'https://*.google-analytics.com';
             $connect[] = 'https://*.analytics.google.com';
             $connect[] = 'https://www.googletagmanager.com';
@@ -81,9 +86,9 @@ class SecurityHeaders
             $script[] = 'https://challenges.cloudflare.com';
         }
 
-        $style = ["'self'", "'unsafe-inline'", "http://127.0.0.1:5173"];
+        $style = ["'self'", "'unsafe-inline'", 'http://127.0.0.1:5173'];
 
-        $font = ["'self'", "http://127.0.0.1:5173"];
+        $font = ["'self'", 'http://127.0.0.1:5173'];
 
         return implode('; ', [
             "default-src 'self'",

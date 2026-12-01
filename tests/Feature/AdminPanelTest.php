@@ -68,7 +68,7 @@ class AdminPanelTest extends SeededTestCase
     public function saving_settings_clears_the_cached_settings(): void
     {
         $this->actingAs(User::query()->firstOrFail());
-        $this->assertSame('+359 888 000 000', SiteSetting::current()->phone);
+        $this->assertSame('+359 897 868 360', SiteSetting::current()->phone);
 
         Livewire::test(ManageSettings::class)
             ->set('data.phone', '+359 899 111 222')

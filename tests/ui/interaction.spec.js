@@ -245,3 +245,36 @@ test.describe('inquiry form', () => {
         execSync('php artisan decorron:remove-test-inquiries test@example.com', { stdio: 'inherit' });
     });
 });
+
+test.describe('cookie consent', () => {
+    // A first-time visitor: no stored choice.
+    test.use({ storageState: { cookies: [], origins: [] } });
+
+    test('Google Tag Manager loads only after the visitor accepts', async ({ page }) => {
+        // Never send real hits from the test run.
+        await page.route(/googletagmanager\.com|google-analytics\.com/, (route) => route.abort());
+        await page.goto('/');
+
+        const banner = page.locator('[data-consent]');
+        await expect(banner).toBeVisible();
+        await expect(page.locator('script[src*="googletagmanager.com/gtm.js"]')).toHaveCount(0);
+
+        await banner.getByRole('button', { name: 'Приемам' }).click();
+        await expect(banner).toBeHidden();
+        await expect(page.locator('script[src*="googletagmanager.com/gtm.js"]')).toHaveCount(1);
+        expect(await page.evaluate(() => window.dataLayer.some((entry) => entry.event === 'gtm.js'))).toBe(true);
+
+        await page.reload();
+        await expect(banner).toBeHidden();
+    });
+
+    test('rejecting keeps trackers off on later visits', async ({ page }) => {
+        await page.route(/googletagmanager\.com|google-analytics\.com/, (route) => route.abort());
+        await page.goto('/');
+        await page.locator('[data-consent]').getByRole('button', { name: 'Отказвам' }).click();
+        await page.reload();
+
+        await expect(page.locator('[data-consent]')).toBeHidden();
+        await expect(page.locator('script[src*="googletagmanager.com"]')).toHaveCount(0);
+    });
+});

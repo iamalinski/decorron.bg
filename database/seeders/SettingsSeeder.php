@@ -12,8 +12,8 @@ class SettingsSeeder extends Seeder
         SiteSetting::query()->delete();
 
         SiteSetting::query()->create(array_merge(SiteSetting::defaults(), [
-            // PLACEHOLDER: real phone number unknown – edit in Admin → Настройки.
-            'phone' => '+359 888 000 000',
+            'phone' => '+359 897 868 360',
+            'gtm_id' => 'GTM-NN5S6NJV',
             'seo_title' => 'Декорация за събития във Велико Търново | Decorron',
             'seo_description' => 'Decorron създава декорация за рождени дни, кръщенета, сватби и корпоративни събития във Велико Търново. Балонни арки, фото кътове и украса, създадени с внимание към всеки детайл.',
             // PLACEHOLDER: legal texts must be reviewed by the client before launch.
@@ -27,7 +27,7 @@ class SettingsSeeder extends Seeder
         return <<<'HTML'
 <p>Тази политика описва как Decorron („ние“) обработва личните данни, които ни предоставяте чрез формата за запитване, по имейл или по телефон. Текстът е примерен и следва да бъде прегледан преди публикуване.</p>
 <h2>Администратор на лични данни</h2>
-<p>Decorron, гр. Велико Търново, България. Имейл за връзка: <a href="mailto:office.decorron@gmail.com">office.decorron@gmail.com</a>.</p>
+<p>Decorron, гр. Велико Търново, България. Имейл за връзка: <a href="mailto:office@decorron.bg">office@decorron.bg</a>.</p>
 <h2>Какви данни събираме</h2>
 <ul>
 <li>име, телефон и имейл адрес;</li>

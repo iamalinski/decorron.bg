@@ -1,5 +1,5 @@
 /**
- * Minimal cookie consent. Analytics (GA4 / Meta Pixel) load only after "Приемам".
+ * Minimal cookie consent. Analytics (GTM / GA4 / Meta Pixel) load only after "Приемам".
  */
 const KEY = 'decorron-consent';
 
@@ -26,13 +26,24 @@ function loadScript(src) {
     const script = document.createElement('script');
     script.src = src;
     script.async = true;
-    if (nonce) script.nonce = nonce;
+    if (nonce) {
+        script.nonce = nonce;
+        // GTM reads this to pass the nonce on to Custom HTML tags.
+        script.setAttribute('data-nonce', nonce);
+    }
     document.head.appendChild(script);
 }
 
 function loadAnalytics(banner) {
+    const gtm = banner.dataset.gtm;
     const ga4 = banner.dataset.ga4;
     const pixel = banner.dataset.pixel;
+
+    if (gtm) {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+        loadScript(`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtm)}`);
+    }
 
     if (ga4) {
         window.dataLayer = window.dataLayer || [];
@@ -61,7 +72,7 @@ export function initConsent() {
     const banner = document.querySelector('[data-consent]');
     if (!banner) return;
 
-    const hasTrackers = Boolean(banner.dataset.ga4 || banner.dataset.pixel);
+    const hasTrackers = Boolean(banner.dataset.gtm || banner.dataset.ga4 || banner.dataset.pixel);
     const choice = read();
 
     if (choice === 'accepted') {

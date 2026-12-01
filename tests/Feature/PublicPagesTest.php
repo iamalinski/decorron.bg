@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Product;
 use App\Models\Project;
+use App\Models\SiteSetting;
 use PHPUnit\Framework\Attributes\Test;
 
 class PublicPagesTest extends SeededTestCase
@@ -186,5 +187,39 @@ class PublicPagesTest extends SeededTestCase
         $response->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
         $this->assertStringContainsString("object-src 'none'", $response->headers->get('Content-Security-Policy'));
         $this->assertStringNotContainsString('unsafe-eval', $response->headers->get('Content-Security-Policy'));
+    }
+
+    #[Test]
+    public function settings_fall_back_to_defaults_when_the_database_is_unreachable(): void
+    {
+        $default = config('database.default');
+        config([
+            'database.connections.unreachable' => ['driver' => 'sqlite', 'database' => base_path('storage/does-not-exist/none.sqlite'), 'prefix' => ''],
+            'database.default' => 'unreachable',
+        ]);
+        SiteSetting::flushCache();
+
+        try {
+            $settings = SiteSetting::current();
+        } finally {
+            config(['database.default' => $default]);
+            SiteSetting::flushCache();
+        }
+
+        $this->assertSame('office@decorron.bg', $settings->email);
+        $this->assertSame('+359 897 868 360', $settings->phone);
+    }
+
+    #[Test]
+    public function google_tag_manager_waits_for_consent_and_is_allowed_by_the_policy(): void
+    {
+        SiteSetting::query()->firstOrFail()->update(['gtm_id' => 'GTM-TEST123']);
+        SiteSetting::flushCache();
+
+        $response = $this->get('/');
+
+        $response->assertSee('data-gtm="GTM-TEST123"', false);
+        $response->assertDontSee('googletagmanager.com/gtm.js', false);
+        $this->assertStringContainsString('https://www.googletagmanager.com', $response->headers->get('Content-Security-Policy'));
     }
 }

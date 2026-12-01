@@ -1,4 +1,5 @@
 <section class="hero" aria-labelledby="hero-title">
+    <x-hero-balloons />
     <div class="container-site">
         <div class="hero__content">
             <h1 class="hero__title" id="hero-title" data-split>{{ $home->hero_title ?: 'Декорация, която се превръща в спомен.' }}</h1>

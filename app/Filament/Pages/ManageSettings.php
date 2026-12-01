@@ -93,6 +93,7 @@ class ManageSettings extends SingletonPage
                     TextInput::make('gsc_verification')->label('Google Search Console – код за потвърждение')
                         ->helperText('Само стойността на content от мета тага google-site-verification.'),
                     Section::make('Анализ (зарежда се само след съгласие за бисквитки)')->columns(2)->schema([
+                        TextInput::make('gtm_id')->label('Google Tag Manager ID')->placeholder('GTM-XXXXXXX')->regex('/^GTM-[A-Z0-9]+$/'),
                         TextInput::make('ga4_id')->label('Google Analytics 4 ID')->placeholder('G-XXXXXXXXXX')->regex('/^G-[A-Z0-9]+$/'),
                         TextInput::make('meta_pixel_id')->label('Meta Pixel ID')->numeric(),
                     ]),

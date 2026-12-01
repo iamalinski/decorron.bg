@@ -37,8 +37,10 @@
         <meta name="google-site-verification" content="{{ $settings->gsc_verification }}">
     @endif
 
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="16x16 32x32 48x48">
     <link rel="icon" href="{{ $settings->favicon ? Storage::disk('public')->url($settings->favicon) : asset('favicon.svg') }}" type="image/svg+xml">
     <link rel="icon" href="{{ asset('favicon-32.png') }}" sizes="32x32" type="image/png">
+    <link rel="icon" href="{{ asset('favicon-48.png') }}" sizes="48x48" type="image/png">
     <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
     <link rel="manifest" href="{{ asset('site.webmanifest') }}">
     <meta name="theme-color" content="#ffffff">

@@ -50,7 +50,7 @@ class ContactFormTest extends SeededTestCase
     }
 
     #[Test]
-    public function valid_submission_is_stored_and_emails_are_queued(): void
+    public function valid_submission_is_stored_and_emails_are_sent(): void
     {
         Mail::fake();
         $product = Product::query()->first();
@@ -66,12 +66,24 @@ class ContactFormTest extends SeededTestCase
         $this->assertNotNull($inquiry->consent_at);
         $this->assertSame('new', $inquiry->status->value);
 
-        Mail::assertQueued(InquiryReceived::class, fn ($mail) => $mail->hasTo('office.decorron@gmail.com'));
-        Mail::assertQueued(InquiryConfirmation::class, fn ($mail) => $mail->hasTo('maria@example.com'));
+        Mail::assertSent(InquiryReceived::class, fn ($mail) => $mail->hasTo('office@decorron.bg'));
+        Mail::assertSent(InquiryConfirmation::class, fn ($mail) => $mail->hasTo('maria@example.com'));
 
         $this->withSession(['inquiry_sent' => true])->get('/kontakti')
             ->assertSee('Благодарим ви, запитването е изпратено.')
             ->assertSee('noindex', false);
+    }
+
+    #[Test]
+    public function a_mail_server_failure_still_saves_the_inquiry_and_thanks_the_visitor(): void
+    {
+        Mail::shouldReceive('to')->andThrow(new \RuntimeException('Connection could not be established with host mail.decorron.bg'));
+
+        $response = $this->from('/kontakti')->post('/kontakti', $this->validData());
+
+        $response->assertRedirect('/kontakti#forma');
+        $response->assertSessionHas('inquiry_sent', true);
+        $this->assertSame('Мария Иванова', Inquiry::query()->sole()->name);
     }
 
     #[Test]
@@ -84,6 +96,7 @@ class ContactFormTest extends SeededTestCase
         $this->from('/kontakti')->post('/kontakti', $this->validData(['ts' => 'invalid']))->assertRedirect();
 
         $this->assertSame(0, Inquiry::query()->count());
+        Mail::assertNothingSent();
         Mail::assertNothingQueued();
     }
 

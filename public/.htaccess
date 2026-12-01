@@ -1,8 +1,22 @@
-<IfModule mod_rewrite.c>
-    <IfModule mod_negotiation.c>
-        Options -MultiViews -Indexes
-    </IfModule>
+# ---------------------------------------------------------------------------
+# Decorron public front controller.
+# Works both when public/ is the document root and when the project folder is
+# (see ../.htaccess), which rewrites every request into this folder.
+# ---------------------------------------------------------------------------
 
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+AddDefaultCharset utf-8
+ServerSignature Off
+FileETag MTime Size
+
+# Asset folders (/images, /build, ...) are not pages: no automatic "add a slash" redirect,
+# which would expose /public/ in the address when the project folder is the document root.
+<IfModule mod_dir.c>
+    DirectorySlash Off
+</IfModule>
+
+<IfModule mod_rewrite.c>
     RewriteEngine On
 
     # Handle Authorization Header
@@ -13,10 +27,34 @@
     RewriteCond %{HTTP:x-xsrf-token} .
     RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
 
+    # Let SSL certificate validation through untouched (plain http is fine for it).
+    RewriteRule ^\.well-known/(acme-challenge|pki-validation)/ - [L]
+
+    # Never serve other dotfiles.
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+
+    # /public, /public/... and /index.php are internal: redirect to the clean address
+    # in one hop (https and no www on the live domain). THE_REQUEST is the original
+    # request line, so internal rewrites never trigger these.
+    RewriteCond %{HTTP_HOST} !(^localhost|^127\.0\.0\.1|\.test|\.localhost)(:[0-9]+)?$ [NC]
+    RewriteCond %{HTTP_HOST}#%{THE_REQUEST} ^(?:www\.)?([^:#]+)(?::[0-9]+)?#[A-Z]+\s/+(?:public(?:/+([^\s?]*))?|index\.php)[\s?] [NC]
+    RewriteRule ^ https://%1/%2 [R=301,L,NE]
+
+    RewriteCond %{THE_REQUEST} ^[A-Z]+\s/+(?:public(?:/+([^\s?]*))?|index\.php)[\s?] [NC]
+    RewriteRule ^ /%1 [R=301,L,NE]
+
+    # One canonical address: https and no www, in a single redirect.
+    # Local development hosts (*.test, *.localhost, localhost, 127.0.0.1) are left alone.
+    RewriteCond %{HTTP_HOST} !(^localhost|^127\.0\.0\.1|\.test|\.localhost)(:[0-9]+)?$ [NC]
+    RewriteCond %{HTTPS} !=on [OR]
+    RewriteCond %{HTTP_HOST} ^www\. [NC]
+    RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+?)(?::[0-9]+)?$ [NC]
+    RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+
     # Redirect Trailing Slashes If Not A Folder...
+    # The path is taken relative to this folder, so /public never leaks into the target.
     RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteCond %{REQUEST_URI} (.+)/$
-    RewriteRule ^ %1 [L,R=301]
+    RewriteRule ^(.+)/+$ /$1 [L,R=301]
 
     # Send Requests To Front Controller...
     RewriteCond %{REQUEST_FILENAME} !-d
@@ -24,33 +62,81 @@
     RewriteRule ^ index.php [L]
 </IfModule>
 
+# Files that must never be downloaded, even if one ends up in public/ by mistake.
+<FilesMatch "\.(env|log|sql|sqlite|bak|old|orig|swp|sh|ini|lock|ya?ml|md|dist)$">
+    Require all denied
+</FilesMatch>
+
 # ---------------------------------------------------------------------------
-# Decorron: compression and long-lived caching for fingerprinted/static assets
+# Compression
 # ---------------------------------------------------------------------------
+<IfModule mod_filter.c>
 <IfModule mod_brotli.c>
-    AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/xml application/xml application/javascript text/javascript application/json application/ld+json image/svg+xml application/manifest+json
+    AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/xml application/xml application/javascript text/javascript application/json application/ld+json image/svg+xml application/manifest+json image/x-icon
 </IfModule>
 <IfModule mod_deflate.c>
-    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/javascript text/javascript application/json application/ld+json image/svg+xml application/manifest+json
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/javascript text/javascript application/json application/ld+json image/svg+xml application/manifest+json image/x-icon
+</IfModule>
 </IfModule>
 
 <IfModule mod_mime.c>
     AddType application/manifest+json .webmanifest
     AddType image/avif .avif
     AddType image/webp .webp
+    AddType image/x-icon .ico
     AddType font/woff2 .woff2
+    AddCharset utf-8 .css .js .json .svg .webmanifest .txt .xml
+</IfModule>
+
+# ---------------------------------------------------------------------------
+# Browser caching. HTML comes from Laravel, which sends its own Cache-Control.
+# ---------------------------------------------------------------------------
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/html "access plus 0 seconds"
+    ExpiresByType application/json "access plus 0 seconds"
+    ExpiresByType application/xml "access plus 1 hour"
+    ExpiresByType text/xml "access plus 1 hour"
+    ExpiresByType application/manifest+json "access plus 1 day"
+    ExpiresByType text/css "access plus 1 week"
+    ExpiresByType application/javascript "access plus 1 week"
+    ExpiresByType text/javascript "access plus 1 week"
+    ExpiresByType image/svg+xml "access plus 1 month"
+    ExpiresByType image/x-icon "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/webp "access plus 1 month"
+    ExpiresByType image/avif "access plus 1 month"
+    ExpiresByType video/mp4 "access plus 1 month"
+    ExpiresByType font/woff2 "access plus 1 year"
 </IfModule>
 
 <IfModule mod_headers.c>
     # Vite output is content-hashed: cache for a year.
-    <If "%{REQUEST_URI} =~ m#^/build/assets/#">
+    <If "%{REQUEST_URI} =~ m#/build/assets/#">
         Header set Cache-Control "public, max-age=31536000, immutable"
     </If>
-    # Fonts, responsive image variants and brand icons rarely change.
-    <If "%{REQUEST_URI} =~ m#^/(fonts|storage/_v)/#">
+    # Fonts and responsive image variants are versioned by file name.
+    <ElseIf "%{REQUEST_URI} =~ m#/(fonts|storage/_v)/#">
         Header set Cache-Control "public, max-age=31536000, immutable"
-    </If>
-    <If "%{REQUEST_URI} =~ m#^/(storage|images)/# || %{REQUEST_URI} =~ m#^/(favicon|apple-touch-icon|icon-)#">
+    </ElseIf>
+    # Uploads, images and brand icons rarely change.
+    <ElseIf "%{REQUEST_URI} =~ m#/(storage|images)/# || %{REQUEST_URI} =~ m#/(favicon|apple-touch-icon|icon-)#">
         Header set Cache-Control "public, max-age=2592000"
+    </ElseIf>
+
+    # Static files skip Laravel, so they get the basic security headers here too
+    # ("set" replaces the copies Laravel already sends on pages, so nothing is doubled).
+    Header set X-Content-Type-Options "nosniff"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    <If "%{HTTPS} == 'on'">
+        Header set Strict-Transport-Security "max-age=31536000; includeSubDomains"
     </If>
+    Header always unset X-Powered-By
+    Header unset X-Powered-By
+
+    # Fonts are requested with CORS (crossorigin preload).
+    <FilesMatch "\.(woff2?|ttf|otf)$">
+        Header set Access-Control-Allow-Origin "*"
+    </FilesMatch>
 </IfModule>

@@ -21,7 +21,6 @@
         p { color: #4a4643; }
         .row { display: flex; flex-wrap: wrap; gap: 12px; }
         .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 26px; border: 1px solid #212121; border-radius: 4px; background: #212121; color: #f6f5f2; font-weight: 600; text-decoration: none; }
-        .btn--o { background: transparent; color: #212121; }
         a:focus-visible { outline: 2px solid #212121; outline-offset: 3px; }
     </style>
 </head>
@@ -30,10 +29,9 @@
     <main>
         <p class="code" aria-hidden="true">500</p>
         <h1>Възникна временен проблем</h1>
-        <p>Съжаляваме, нещо се обърка от наша страна. Опитайте отново след малко или се свържете с нас на office.decorron@gmail.com.</p>
+        <p>Съжаляваме, нещо се обърка от наша страна. Опитайте отново след малко или се свържете с нас на office@decorron.bg.</p>
         <div class="row">
             <a class="btn" href="/">Към началната страница</a>
-            <a class="btn btn--o" href="/portfolio">Виж портфолиото</a>
         </div>
     </main>
 </body>

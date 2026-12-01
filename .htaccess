@@ -1,0 +1,56 @@
+# ---------------------------------------------------------------------------
+# Decorron: the domain's document root is the Laravel project folder.
+# Everything is served from public/; nothing else in this folder is reachable.
+# Caching, compression and security headers live in public/.htaccess, which
+# repeats the canonical redirects for setups where public/ is the document root.
+#
+# If cPanel adds a "php -- BEGIN cPanel-generated handler" block to this file,
+# keep it: it selects the PHP version.
+# ---------------------------------------------------------------------------
+
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+ServerSignature Off
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Lets the /public redirect below run before Apache appends a slash to the folder name.
+    RewriteOptions AllowNoSlash
+
+    # cPanel AutoSSL / domain validation files are written here, not to public/.
+    RewriteRule ^\.well-known/(acme-challenge|pki-validation)/ - [L]
+
+    # /public, /public/... and /index.php are internal: redirect to the clean address
+    # in one hop (https and no www on the live domain). THE_REQUEST is the original
+    # request line, so the internal rewrite below never triggers these.
+    RewriteCond %{HTTP_HOST} !(^localhost|^127\.0\.0\.1|\.test|\.localhost)(:[0-9]+)?$ [NC]
+    RewriteCond %{HTTP_HOST}#%{THE_REQUEST} ^(?:www\.)?([^:#]+)(?::[0-9]+)?#[A-Z]+\s/+(?:public(?:/+([^\s?]*))?|index\.php)[\s?] [NC]
+    RewriteRule ^ https://%1/%2 [R=301,L,NE]
+
+    RewriteCond %{THE_REQUEST} ^[A-Z]+\s/+(?:public(?:/+([^\s?]*))?|index\.php)[\s?] [NC]
+    RewriteRule ^ /%1 [R=301,L,NE]
+
+    # One canonical address: https and no www, in a single redirect.
+    # Local development hosts (*.test, *.localhost, localhost, 127.0.0.1) are left alone.
+    RewriteCond %{HTTP_HOST} !(^localhost|^127\.0\.0\.1|\.test|\.localhost)(:[0-9]+)?$ [NC]
+    RewriteCond %{HTTPS} !=on [OR]
+    RewriteCond %{HTTP_HOST} ^www\. [NC]
+    RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+?)(?::[0-9]+)?$ [NC]
+    RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+
+    # Everything else is served from public/ (public/.htaccess takes over there).
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Without mod_rewrite the project files would be exposed: refuse everything.
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>
+
+# Defence in depth: never serve dotfiles (.env, .git, ...) or project files directly.
+<FilesMatch "^\.(?!well-known$)">
+    Require all denied
+</FilesMatch>
+<FilesMatch "^(artisan|composer\.(json|lock)|package(-lock)?\.json|phpunit\.xml|vite\.config\.js|playwright\.config\.js|.*\.(md|log|sql|sqlite|bak|sh|yml|yaml|neon|dist))$">
+    Require all denied
+</FilesMatch>

@@ -14,6 +14,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
+use Throwable;
 
 class ContactController extends Controller
 {
@@ -66,10 +67,16 @@ class ContactController extends Controller
         ]);
 
         $settings = SiteSetting::current();
-        $to = $settings->notification_email ?: $settings->email ?: 'office.decorron@gmail.com';
+        $to = $settings->notification_email ?: $settings->email ?: 'office@decorron.bg';
 
-        Mail::to($to)->queue(new InquiryReceived($inquiry));
-        Mail::to($inquiry->email, $inquiry->name)->queue(new InquiryConfirmation($inquiry));
+        // Sent right away (no queue worker on the hosting). The inquiry is already saved and
+        // visible in the admin, so a mail server problem is logged instead of failing the form.
+        try {
+            Mail::to($to)->send(new InquiryReceived($inquiry));
+            Mail::to($inquiry->email, $inquiry->name)->send(new InquiryConfirmation($inquiry));
+        } catch (Throwable $exception) {
+            report($exception);
+        }
 
         return redirect()->to($redirectBase.'#forma')->with('inquiry_sent', true);
     }
