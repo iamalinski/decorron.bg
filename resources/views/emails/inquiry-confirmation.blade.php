@@ -13,5 +13,5 @@
         </p>
     @endif
     <p style="margin:0 0 16px;">Ако искате да добавите нещо, просто отговорете на този имейл или ни се обадете{{ $settings->phone ? ' на '.$settings->phone : '' }}.</p>
-    <p style="margin:24px 0 0;">Поздрави,<br>Вероника Алинска и екипът на Decorron</p>
+    <p style="margin:24px 0 0;">Поздрави,<br>Екипът на Decorron</p>
 @endsection

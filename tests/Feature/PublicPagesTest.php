@@ -222,4 +222,53 @@ class PublicPagesTest extends SeededTestCase
         $response->assertDontSee('googletagmanager.com/gtm.js', false);
         $this->assertStringContainsString('https://www.googletagmanager.com', $response->headers->get('Content-Security-Policy'));
     }
+
+    #[Test]
+    public function the_policies_name_the_company_and_list_the_cookies_without_the_sample_note(): void
+    {
+        $privacy = $this->get(route('policy.privacy'));
+        $privacy->assertOk();
+        $privacy->assertSee('Декорон ЕООД, ЕИК 208923550');
+        $privacy->assertSee('Комисията за защита на личните данни');
+        $privacy->assertDontSee('Текстът е примерен');
+
+        $cookies = $this->get(route('policy.cookies'));
+        $cookies->assertSee('decorron-session');
+        $cookies->assertSee('_GRECAPTCHA');
+        $cookies->assertSee('Настройки за бисквитки');
+        $cookies->assertDontSee('Текстът е примерен');
+    }
+
+    #[Test]
+    public function the_footer_offers_cookie_settings_only_when_analytics_are_configured(): void
+    {
+        SiteSetting::current()->update(['gtm_id' => 'GTM-TEST123', 'ga4_id' => null, 'meta_pixel_id' => null]);
+        $this->get('/')->assertSee('data-consent-open', false);
+
+        SiteSetting::current()->update(['gtm_id' => null]);
+        $this->get('/')->assertDontSee('data-consent-open', false);
+    }
+
+    #[Test]
+    public function the_hero_and_decor_photos_can_be_switched(): void
+    {
+        config(['decorron.hero' => 'brand', 'decorron.decor_photos' => true]);
+        $brand = $this->get('/');
+        $brand->assertSee('class="hero hero--photo hero--brand"', false);
+        $brand->assertSee('images/hero/brand/hero-mobile-864.avif 864w', false);
+        $brand->assertDontSee('hero__balloons', false);
+        $this->get('/portfolio')
+            ->assertSee('images/decor/intro-light-1536.avif', false)
+            ->assertSee('images/decor/band-dark-1536.avif', false);
+
+        config(['decorron.hero' => 'green']);
+        $this->get('/')->assertSee('images/hero/green/hero-desktop-1536.jpg', false);
+
+        config(['decorron.hero' => 'balloons', 'decorron.decor_photos' => false]);
+        $balloons = $this->get('/');
+        $balloons->assertDontSee('hero--photo', false);
+        $balloons->assertSee('hero__balloons', false);
+        $balloons->assertSee('btn-row btn-row--center', false);
+        $this->get('/portfolio')->assertDontSee('images/decor/', false);
+    }
 }

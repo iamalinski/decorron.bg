@@ -27,7 +27,7 @@ test.describe('fonts, accessibility and SEO', () => {
                         used.set(key, (used.get(key) || '') + own);
                     }
                     const missing = [];
-                    const shipped = { Manrope: ['400', '500'], 'Cormorant Garamond': ['400', '500'], 'Great Vibes': ['400'] };
+                    const shipped = { Manrope: ['400', '500'], 'Cormorant Garamond': ['400', '500'], 'Bad Script': ['400'] };
                     for (const [key, text] of used) {
                         const [style, weight, family] = key.split('|');
                         if (!shipped[family]) { missing.push(`Unexpected font family: ${family}`); continue; }

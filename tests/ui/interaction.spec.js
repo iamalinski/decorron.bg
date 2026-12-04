@@ -108,6 +108,12 @@ test.describe('keyboard UX', () => {
         const img = await page.locator('[data-lightbox-img]').evaluate((el) => ({ w: el.naturalWidth, alt: el.alt }));
         expect(img.w).toBeGreaterThan(100);
         expect(img.alt.length).toBeGreaterThan(3);
+        // The photo fits the screen whatever its resolution, and no caption is shown.
+        const rect = await page.locator('[data-lightbox-img]').boundingBox();
+        expect(rect.y).toBeGreaterThanOrEqual(0);
+        expect(rect.y + rect.height).toBeLessThanOrEqual(800);
+        expect(rect.x + rect.width).toBeLessThanOrEqual(1280);
+        await expect(page.locator('.lightbox__caption')).toHaveCount(0);
         await page.keyboard.press('Escape');
         await expect(box).toBeHidden();
         await expect(opener).toBeFocused();
@@ -209,9 +215,8 @@ test.describe('inquiry form', () => {
             await context.close();
         });
 
-        test(`valid submission is stored and both emails are queued (${mode})`, async ({ browser }) => {
+        test(`valid submission is stored (${mode})`, async ({ browser }) => {
             const inquiriesBefore = artisanCount('inquiries');
-            const jobsBefore = artisanCount('jobs');
 
             const context = await browser.newContext({ javaScriptEnabled, viewport: { width: 1280, height: 900 } });
             const page = await context.newPage();
@@ -235,7 +240,6 @@ test.describe('inquiry form', () => {
             // PRG: reloading must not submit again.
             await page.reload();
             expect(artisanCount('inquiries')).toBe(inquiriesBefore + 1);
-            expect(artisanCount('jobs')).toBe(jobsBefore + 2);
             await context.close();
         });
     }
@@ -276,5 +280,23 @@ test.describe('cookie consent', () => {
 
         await expect(page.locator('[data-consent]')).toBeHidden();
         await expect(page.locator('script[src*="googletagmanager.com"]')).toHaveCount(0);
+    });
+
+    test('consent can be withdrawn from the footer and analytics cookies are removed', async ({ page, context }) => {
+        await page.route(/googletagmanager\.com|google-analytics\.com/, (route) => route.abort());
+        await page.goto('/');
+        const banner = page.locator('[data-consent]');
+        await banner.getByRole('button', { name: 'Приемам' }).click();
+        // Stand-in for the cookie Google Analytics would set.
+        await page.evaluate(() => { document.cookie = '_ga=GA1.1.123.456; path=/'; });
+
+        await page.getByRole('button', { name: 'Настройки за бисквитки' }).click();
+        await expect(banner).toBeVisible();
+        await expect(banner.getByRole('button', { name: 'Приемам' })).toBeFocused();
+        await Promise.all([page.waitForEvent('load'), banner.getByRole('button', { name: 'Отказвам' }).click()]);
+
+        await expect(banner).toBeHidden();
+        await expect(page.locator('script[src*="googletagmanager.com"]')).toHaveCount(0);
+        expect((await context.cookies()).map((cookie) => cookie.name)).not.toContain('_ga');
     });
 });

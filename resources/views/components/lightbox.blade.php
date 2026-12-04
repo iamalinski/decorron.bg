@@ -13,7 +13,6 @@
                 <img class="lightbox__img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="1" height="1" data-lightbox-img>
             </div>
             <div>
-                <p class="lightbox__caption" data-lightbox-caption></p>
                 <div class="lightbox__nav">
                     <button type="button" data-lightbox-prev>
                         <x-glyph name="arrow-left" />

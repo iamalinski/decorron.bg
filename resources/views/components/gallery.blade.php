@@ -2,8 +2,9 @@
     Image gallery. Each image is a normal link to the full-size file (works without JS);
     with JS the links open the shared lightbox.
     layout="product": main image + thumbnails; layout="grid": even grid.
+    ratio="3x4" for vertical photos (portfolio), "4x3" by default.
 --}}
-@props(['items', 'layout' => 'grid', 'label' => 'Галерия', 'eagerFirst' => false])
+@props(['items', 'layout' => 'grid', 'ratio' => '4x3', 'label' => 'Галерия', 'eagerFirst' => false])
 @inject('images', 'App\Services\ImageService')
 @php $items = array_values($items); @endphp
 @if (count($items))
@@ -28,11 +29,11 @@
                 </div>
             @endif
         @else
-            <div @class(["gallery__grid", "gallery__grid--pairs" => in_array(count($items), [2, 4], true)])>
+            <div @class(["gallery__grid", "gallery__grid--portrait" => $ratio === '3x4', "gallery__grid--pairs" => in_array(count($items), [2, 4], true)])>
                 @foreach ($items as $i => $item)
-                    <a class="frame frame--4x3 mat" href="{{ $images->fallbackUrl($item['path'], 1920) }}"
+                    <a class="mat gallery__item" href="{{ $images->fallbackUrl($item['path'], 1920) }}"
                        data-lightbox-item="{{ $i }}" data-caption="{{ $item['alt'] ?? '' }}" aria-label="Увеличи снимка {{ $i + 1 }} от {{ count($items) }}" data-reveal="image">
-                        <x-picture :path="$item['path']" :alt="$item['alt'] ?? ''" sizes="(min-width: 64rem) 400px, 50vw" />
+                        <span class="frame frame--{{ $ratio }}"><x-picture :path="$item['path']" :alt="$item['alt'] ?? ''" sizes="{{ $ratio === '3x4' ? '(min-width: 64rem) 300px, (min-width: 48rem) 33vw, 50vw' : '(min-width: 64rem) 400px, 50vw' }}" /></span>
                     </a>
                 @endforeach
             </div>

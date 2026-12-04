@@ -26,6 +26,9 @@ class ImageService
     }
 
     /**
+     * Displayed size of the image, i.e. after its EXIF orientation is applied
+     * (phone photos are often stored sideways with a "rotate 90°" flag).
+     *
      * @return array{width: int, height: int}|null
      */
     public function dimensions(?string $path): ?array
@@ -35,13 +38,38 @@ class ImageService
         }
 
         $absolute = $this->disk()->path($path);
-        $key = 'img-dim:'.md5($path.'|'.@filemtime($absolute));
+        $key = 'img-dim:v2:'.md5($path.'|'.@filemtime($absolute));
 
         return Cache::rememberForever($key, function () use ($absolute) {
             $size = @getimagesize($absolute);
+            if (! $size) {
+                return null;
+            }
 
-            return $size ? ['width' => (int) $size[0], 'height' => (int) $size[1]] : null;
+            [$width, $height] = $this->orientation($absolute) >= 5 ? [$size[1], $size[0]] : [$size[0], $size[1]];
+
+            return ['width' => (int) $width, 'height' => (int) $height];
         });
+    }
+
+    public function isPortrait(?string $path): bool
+    {
+        $dims = $this->dimensions($path);
+
+        return $dims !== null && $dims['height'] > $dims['width'];
+    }
+
+    /** Smallest WebP variant, used for the blurred backdrop behind portrait images. */
+    public function smallestUrl(string $path): string
+    {
+        foreach ($this->widthsFor($this->dimensions($path)['width'] ?? 0) as $width) {
+            $variant = $this->variantPath($path, $width, 'webp');
+            if ($this->disk()->exists($variant)) {
+                return $this->disk()->url($variant);
+            }
+        }
+
+        return $this->disk()->url($path);
     }
 
     /**
@@ -145,7 +173,7 @@ class ImageService
                     continue;
                 }
 
-                $source ??= $this->load($this->disk()->path($path), $extension);
+                $source ??= $this->upright($this->load($this->disk()->path($path), $extension), $this->disk()->path($path));
                 if (! $source) {
                     return;
                 }
@@ -185,6 +213,53 @@ class ImageService
                 $this->disk()->delete($this->variantPath($path, $width, $format));
             }
         }
+    }
+
+    /**
+     * EXIF orientation flag (1–8) of a JPEG; 1 when absent or unreadable.
+     */
+    private function orientation(string $absolute): int
+    {
+        if (! function_exists('exif_read_data') || ! in_array(@exif_imagetype($absolute), [IMAGETYPE_JPEG], true)) {
+            return 1;
+        }
+
+        $orientation = (int) (@exif_read_data($absolute)['Orientation'] ?? 1);
+
+        return $orientation >= 1 && $orientation <= 8 ? $orientation : 1;
+    }
+
+    /**
+     * Applies the EXIF orientation, so the variants show the photo the way it was taken.
+     * GD drops the EXIF data, so without this a vertical phone photo comes out sideways.
+     */
+    private function upright(?GdImage $image, string $absolute): ?GdImage
+    {
+        if (! $image) {
+            return null;
+        }
+
+        $orientation = $this->orientation($absolute);
+
+        if (in_array($orientation, [2, 4, 5, 7], true)) {
+            imageflip($image, IMG_FLIP_HORIZONTAL);
+        }
+
+        $angle = match ($orientation) {
+            3, 4 => 180,
+            6, 7 => 270,
+            5, 8 => 90,
+            default => 0,
+        };
+
+        if ($angle === 0) {
+            return $image;
+        }
+
+        $rotated = imagerotate($image, $angle, 0);
+        imagedestroy($image);
+
+        return $rotated ?: null;
     }
 
     private function load(string $absolute, string $extension): ?GdImage

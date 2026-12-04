@@ -12,9 +12,19 @@
 @php
     $dims = $images->dimensions($path);
     $sets = $path ? $images->srcsets($path) : [];
+    $orientation = match (true) {
+        ! $dims => null,
+        $dims['height'] > $dims['width'] * 1.05 => 'portrait',
+        $dims['width'] > $dims['height'] * 1.05 => 'landscape',
+        default => null,
+    };
 @endphp
 @if ($path && $dims)
-    <picture>
+    @if ($orientation)
+        {{-- When the photo and its frame differ in orientation, the photo is shown whole over a blurred copy of itself (CSS decides). --}}
+        <img class="picture-backdrop" src="{{ $images->smallestUrl($path) }}" alt="" aria-hidden="true" width="{{ $dims['width'] }}" height="{{ $dims['height'] }}" loading="lazy" decoding="async">
+    @endif
+    <picture @class(['picture--'.$orientation => $orientation])>
         @isset($sets['avif'])
             <source type="image/avif" srcset="{{ $sets['avif'] }}" sizes="{{ $sizes }}">
         @endisset

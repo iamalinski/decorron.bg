@@ -65,7 +65,7 @@ class ManageHomePage extends SingletonPage
                     Repeater::make('facts')->label('Факти (до 3)')
                         ->schema([
                             TextInput::make('value')->label('Стойност')->placeholder('200+')->required()->maxLength(12),
-                            TextInput::make('label')->label('Описание')->placeholder('подредени събития')->required()->maxLength(40),
+                            TextInput::make('label')->label('Описание')->placeholder('събития')->required()->maxLength(40),
                         ])
                         ->columns(2)->maxItems(3)->reorderableWithDragAndDrop()->addActionLabel('Добави факт'),
                     TextInput::make('process_title')->label('Процес – заглавие')->maxLength(90),

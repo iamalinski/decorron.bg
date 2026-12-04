@@ -11,7 +11,6 @@ export function initLightbox() {
     if (!dialog || typeof dialog.showModal !== 'function') return;
 
     const img = dialog.querySelector('[data-lightbox-img]');
-    const caption = dialog.querySelector('[data-lightbox-caption]');
     const count = dialog.querySelector('[data-lightbox-count]');
     const prevBtn = dialog.querySelector('[data-lightbox-prev]');
     const nextBtn = dialog.querySelector('[data-lightbox-next]');
@@ -30,7 +29,6 @@ export function initLightbox() {
         img.alt = item.dataset.caption || '';
         img.removeAttribute('width');
         img.removeAttribute('height');
-        caption.textContent = item.dataset.caption || '';
         count.textContent = `${index + 1} / ${items.length}`;
         const single = items.length < 2;
         prevBtn.hidden = single;

@@ -36,7 +36,7 @@ class DemoImages
         'balonen-buket-za-masa' => 'placeholder-22',
         'detski-rozhden-den-v-pastel' => 'placeholder-23',
         'tsvetna-dekoratsia-za-bal' => 'placeholder-24',
-        'veronika-alinska' => 'placeholder-manager',
+        'veronika-alinska-decorron' => 'manager-veronika-alinska',
     ];
 
     /** @var array<string, string> */

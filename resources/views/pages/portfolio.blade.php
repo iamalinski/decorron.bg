@@ -3,7 +3,7 @@
 @section('content')
     <x-breadcrumbs />
 
-    <x-page-intro script="истории в детайли" eyebrow="Портфолио" title="Декорации от наши събития" lead="Рождени дни, кръщенета, сватби и корпоративни празници – всяко събитие е подредено според историята и стила на домакините." ornament="arch" />
+    <x-page-intro eyebrow="Портфолио" title="Декорации от наши събития" lead="Рождени дни, кръщенета, сватби и корпоративни празници – всяко събитие е подредено според историята и стила на домакините." ornament="arch" />
 
     <section class="section section--tight" style="padding-top: 0" aria-label="Проекти">
         <div class="container-site">
@@ -18,7 +18,7 @@
 
             @if ($projects->isNotEmpty())
                 <h2 class="sr-only">Проекти{{ $activeType ? ' – '.$activeType->name : '' }}</h2>
-                <div class="grid-cards">
+                <div class="grid-projects">
                     @foreach ($projects as $project)
                         <x-project-card :project="$project" :eager="$loop->first" />
                     @endforeach

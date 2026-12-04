@@ -1,11 +1,11 @@
 <section class="section" id="rabota" aria-labelledby="rabota-zaglavie">
     <div class="container-site">
-        <x-section-heading script="истории в детайли" eyebrow="Нашата работа" :title="$home->work_title ?: 'Събития, които подредихме'" id="rabota-zaglavie">
+        <x-section-heading eyebrow="Нашата работа" :title="$home->work_title ?: 'Събития, които подредихме'" id="rabota-zaglavie">
             {{ $home->work_intro }}
         </x-section-heading>
 
         @if ($projects->isNotEmpty())
-            <div class="grid-cards">
+            <div class="grid-projects">
                 @foreach ($projects as $project)
                     <x-project-card :project="$project" />
                 @endforeach

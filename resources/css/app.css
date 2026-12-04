@@ -22,8 +22,8 @@
 @font-face { font-family: 'Manrope'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/manrope-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'Manrope'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/manrope-cyrillic-500-normal.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 @font-face { font-family: 'Manrope'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/manrope-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Great Vibes'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/great-vibes-cyrillic-400-normal.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
-@font-face { font-family: 'Great Vibes'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/great-vibes-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Bad Script'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/bad-script-cyrillic-400-normal.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Bad Script'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/bad-script-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 /* Metric-matched fallbacks (measured on real Bulgarian text) to avoid layout shift. */
 @font-face { font-family: 'Manrope Fallback'; src: local('Arial'), local('Helvetica Neue'), local('Helvetica'); size-adjust: 106.6%; ascent-override: 100.4%; descent-override: 28.1%; line-gap-override: 0%; }
@@ -52,7 +52,7 @@
 
     --font-serif: 'Cormorant Garamond', 'Cormorant Fallback', Georgia, 'Times New Roman', serif;
     --font-sans: 'Manrope', 'Manrope Fallback', Arial, 'Helvetica Neue', sans-serif;
-    --font-script: 'Great Vibes', 'Cormorant Garamond', cursive;
+    --font-script: 'Bad Script', 'Cormorant Garamond', cursive;
 
     --breakpoint-sm: 40rem;
     --breakpoint-md: 48rem;
@@ -241,8 +241,8 @@
 .script {
     font-family: var(--font-script);
     font-weight: 400;
-    font-size: clamp(1.7rem, 1.35rem + 1.4vw, 2.75rem);
-    line-height: 1.3;
+    font-size: clamp(1.45rem, 1.15rem + 1.2vw, 2.3rem);
+    line-height: 1.35;
     color: var(--script);
     letter-spacing: 0;
     text-transform: none;
@@ -252,7 +252,6 @@
 .section-head { display: grid; gap: 16px; max-width: 48rem; margin-bottom: clamp(56px, 7vw, 96px); justify-items: start; }
 .section-head--center { margin-inline: auto; text-align: center; justify-items: center; }
 .section-head .lead { color: var(--ink-soft); }
-.section-head .script { margin-bottom: -8px; }
 
 /* Thin gold divider with a small sparkle */
 .divider { display: flex; align-items: center; gap: 14px; color: var(--gold); width: 180px; max-width: 100%; }
@@ -458,7 +457,7 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 /* -------------------------------------------------------------------------
  * Breadcrumbs & page intro
  * ---------------------------------------------------------------------- */
-.breadcrumbs { padding-top: clamp(28px, 4vw, 56px); }
+.breadcrumbs { padding-top: clamp(8px, 1.5vw, 16px); }
 .breadcrumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; font-family: var(--font-sans); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
 .breadcrumbs li { display: inline-flex; align-items: center; min-width: 0; overflow-wrap: anywhere; }
 .breadcrumbs li + li::before { content: ''; flex: none; width: 18px; height: 1px; background: var(--gold); margin-inline: 12px; }
@@ -527,6 +526,37 @@ html.motion-ok .hero__balloon--3, html.motion-ok .hero__balloon--6 { animation-d
 .hero__title { font-size: clamp(2.2rem, min(1.2rem + 4.4vw, 9svh), 5.6rem); line-height: 1.04; letter-spacing: 0.05em; text-wrap: balance; }
 .hero .lead { color: var(--ink-soft); margin-inline: auto; }
 
+/* Decorative background photo (x-photo-bg) covering its positioned parent */
+.photo-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.photo-bg img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Photo hero (config decorron.hero = brand | green): garland photo on the right, text on
+   the left. A soft wash in the wall colour keeps the text crisp where the photo reaches it. */
+.hero--photo { --hero-wall: 246, 244, 239; text-align: left; background-color: rgb(var(--hero-wall)); }
+.hero--green { --hero-wall: 246, 242, 236; }
+.hero--photo::before {
+    -webkit-mask-image: none; mask-image: none;
+    background: linear-gradient(90deg, rgba(var(--hero-wall), 0.92) 0%, rgba(var(--hero-wall), 0.75) 38%, rgba(var(--hero-wall), 0) 62%);
+    z-index: 1;
+}
+/* The photo starts below the header so the menu never sits on the garland */
+.hero__photo { inset: var(--header-h) 0 0; }
+.hero__photo img { object-position: 100% 50%; }
+.hero--photo > .container-site { z-index: 2; }
+.hero--photo .hero__content { justify-items: start; margin-inline: 0; max-width: min(44rem, 58%); }
+.hero--photo .hero__title { text-wrap: pretty; }
+.hero--photo .lead { margin-inline: 0; }
+/* Portrait screens (phones, upright tablets) get the vertical photo */
+@media (max-aspect-ratio: 1/1) {
+    .hero--photo::before { background: linear-gradient(90deg, rgba(var(--hero-wall), 0.78) 0%, rgba(var(--hero-wall), 0.45) 50%, rgba(var(--hero-wall), 0) 68%); }
+    .hero__photo img { object-position: 100% 0%; }
+}
+@media (max-width: 47.99rem) {
+    .hero--photo .hero__content { max-width: 80%; }
+    /* The left-aligned hero keeps its button text left-aligned when it wraps. */
+    .hero--photo .btn { justify-content: flex-start; text-align: left; }
+}
+
 /* -------------------------------------------------------------------------
  * Image frames and the white mat (passe-partout)
  * ---------------------------------------------------------------------- */
@@ -539,6 +569,17 @@ html.motion-ok .hero__balloon--3, html.motion-ok .hero__balloon--6 { animation-d
 .frame--16x9 { aspect-ratio: 16 / 9; }
 .frame--arch { border-radius: 999px 999px 0 0; }
 .frame--contain img { object-fit: contain; }
+/* No fixed ratio: the frame takes the photo's own proportions. */
+.frame--natural img { height: auto; }
+
+/* A photo whose orientation differs from its frame (vertical photo in a landscape or square frame,
+   horizontal photo in a vertical frame): the whole photo, centred, over a blurred, stretched copy
+   of itself that fills the rest of the frame. Matching orientations keep the normal cover crop. */
+.frame .picture-backdrop { display: none; position: absolute; inset: -12%; width: 124%; height: 124%; object-fit: cover; filter: blur(22px) saturate(1.15); opacity: 0.9; }
+:is(.frame--4x3, .frame--16x9, .frame--1x1):not(.frame--arch) .picture-backdrop:has(+ .picture--portrait),
+:is(.frame--3x4, .frame--4x5):not(.frame--arch) .picture-backdrop:has(+ .picture--landscape) { display: block; }
+:is(.frame--4x3, .frame--16x9, .frame--1x1):not(.frame--arch) .picture--portrait img,
+:is(.frame--3x4, .frame--4x5):not(.frame--arch) .picture--landscape img { position: relative; object-fit: contain; }
 
 .mat { background: var(--white); padding: clamp(8px, 1.1vw, 14px); box-shadow: 0 1px 2px rgba(33, 33, 33, 0.05), 0 22px 44px -28px rgba(33, 33, 33, 0.32); transition: box-shadow 1.2s var(--ease); }
 .mat--tilt-left { rotate: -2.5deg; }
@@ -563,6 +604,22 @@ html.motion-ok .hero__balloon--3, html.motion-ok .hero__balloon--6 { animation-d
 .card__link:focus-visible { outline: none; }
 .card:has(.card__link:focus-visible) { outline: 1.5px solid var(--gold-text); outline-offset: 8px; }
 .card__text { color: var(--ink-soft); font-size: 1.05rem; line-height: 1.5; max-width: 26rem; }
+/* Portfolio cards: the vertical photo on the left, the text on the right, left-aligned. */
+.grid-projects { display: grid; gap: clamp(40px, 5vw, 72px) clamp(28px, 4vw, 64px); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 56rem) { .grid-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.card--project { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: clamp(18px, 2.6vw, 36px); text-align: left; }
+.card--project .card__body { align-items: flex-start; gap: 12px; padding-inline: 0; }
+.card--project .card__title { font-size: clamp(1.15rem, 1rem + 0.55vw, 1.5rem); line-height: 1.25; }
+.card--project .card__text { font-size: 1rem; }
+.card__place { font-style: italic; font-weight: 400; color: var(--ink-soft); font-size: 0.95rem; }
+.card__more { display: inline-flex; align-items: center; gap: 10px; margin-top: 6px; font-family: var(--font-sans); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink); }
+.card__more svg { width: 16px; height: 16px; transition: transform 1s var(--ease); }
+.card--project:hover .card__more svg { transform: translateX(6px); }
+@media (max-width: 29.99rem) {
+    .card--project { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); }
+    .card--project .card__text { display: none; }
+}
+
 .card__price { margin-top: auto; padding-top: 6px; font-family: var(--font-sans); font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.14em; color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
 
 .price { font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
@@ -617,7 +674,7 @@ html.motion-ok .hero__balloon--3, html.motion-ok .hero__balloon--6 { animation-d
 .manager { display: grid; gap: 36px; justify-items: center; text-align: center; }
 .manager .mat { width: min(100%, 420px); }
 .manager__quote { font-style: italic; font-weight: 400; font-size: clamp(1.35rem, 1.2rem + 0.7vw, 1.8rem); line-height: 1.4; color: var(--ink); max-width: 30rem; }
-.manager__name { font-family: var(--font-script); font-size: 2.2rem; line-height: 1.25; color: var(--script); font-weight: 400; }
+.manager__name { font-family: var(--font-script); font-size: 1.85rem; line-height: 1.6; color: var(--script); font-weight: 400; }
 .manager__role { font-family: var(--font-sans); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold-text); }
 
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 32px; margin-top: var(--s-7); padding-top: var(--s-6); border-top: 1px solid rgba(138, 133, 126, 0.3); }
@@ -643,7 +700,7 @@ html.motion-ok .hero__balloon--3, html.motion-ok .hero__balloon--6 { animation-d
 @media (min-width: 64rem) { .surface-dark .testimonial + .testimonial { border-left-color: rgba(255, 255, 255, 0.16); } }
 .testimonial blockquote { font-style: italic; font-weight: 400; font-size: clamp(1.2rem, 1.12rem + 0.35vw, 1.4rem); line-height: 1.55; color: var(--ink); flex: 1; }
 .testimonial figcaption { display: grid; gap: 4px; }
-.testimonial figcaption strong { font-family: var(--font-script); font-weight: 400; font-size: 1.9rem; line-height: 1.25; color: var(--script); }
+.testimonial figcaption strong { font-family: var(--font-serif); font-weight: 500; font-size: 1.3rem; line-height: 1.3; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
 .testimonial figcaption span { font-family: var(--font-sans); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); }
 
 /* -------------------------------------------------------------------------
@@ -697,6 +754,10 @@ input[type='date'].field__control::-webkit-date-and-time-value { text-align: lef
 .checkbox-wrap { display: grid; gap: 8px; min-height: 44px; }
 
 .hp-field { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+/* reCAPTCHA: the v3 badge is replaced by the notice under the form (allowed by Google's terms). */
+.grecaptcha-badge { visibility: hidden; }
+.recaptcha-box { min-height: 78px; }
+.recaptcha-note { font-size: 0.875rem; }
 
 .alert { display: flex; gap: 14px; align-items: flex-start; padding: 22px 24px; border-left: 2px solid; }
 .alert svg { width: 22px; height: 22px; flex: none; margin-top: 3px; }
@@ -708,8 +769,8 @@ input[type='date'].field__control::-webkit-date-and-time-value { text-align: lef
 .contact-details dl { display: grid; gap: 26px; }
 .contact-details dt { font-family: var(--font-sans); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold-text); }
 .contact-details dd { margin-top: 4px; overflow-wrap: anywhere; font-size: 1.15rem; color: var(--ink); }
-.contact-details dd a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 0.3em; transition: color 0.6s var(--ease-soft); }
-.contact-details dd a:hover { color: var(--gold-text); }
+.contact-details dd a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; text-decoration-color: var(--gold); text-underline-offset: 0.3em; transition: color 0.6s var(--ease-soft); }
+.contact-details dd a:hover { color: var(--gold-text); text-decoration-line: underline; }
 
 .social-links { display: flex; flex-wrap: wrap; gap: 4px 24px; }
 .social-links a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; font-family: var(--font-sans); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; transition: color 0.6s var(--ease-soft); }
@@ -739,7 +800,13 @@ input[type='date'].field__control::-webkit-date-and-time-value { text-align: lef
 .gallery__grid { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 64rem) { .gallery__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; } }
 @media (min-width: 64rem) { .gallery__grid--pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 48rem) { .gallery__grid--portrait { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 64rem) {
+    .gallery__grid--portrait { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .gallery__grid--portrait.gallery__grid--pairs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 .gallery__grid a { display: block; cursor: zoom-in; }
+.gallery__item .frame { display: block; }
 .gallery__grid a img { transition: transform 1.8s var(--ease); }
 .gallery__grid a:hover img { transform: scale(1.03); }
 
@@ -752,9 +819,9 @@ input[type='date'].field__control::-webkit-date-and-time-value { text-align: lef
 .lightbox::backdrop { background: rgba(33, 33, 33, 0.4); }
 .lightbox__bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: max(10px, env(safe-area-inset-top)) var(--gutter) 10px; }
 .lightbox__count { font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 0.2em; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
-.lightbox__stage { display: grid; place-items: center; min-height: 0; padding: 8px var(--gutter); touch-action: pan-y pinch-zoom; }
+/* A definite track size, so the image's max-height: 100% resolves and large photos fit the screen. */
+.lightbox__stage { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; min-height: 0; overflow: hidden; padding: 8px var(--gutter); touch-action: pan-y pinch-zoom; }
 .lightbox__img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; user-select: none; box-shadow: 0 24px 60px -30px rgba(33, 33, 33, 0.5); }
-.lightbox__caption { text-align: center; color: var(--ink-soft); font-style: italic; font-weight: 400; padding: 6px var(--gutter) 0; overflow-wrap: anywhere; }
 .lightbox__nav { display: flex; justify-content: center; gap: 12px; padding: 14px var(--gutter) max(18px, env(safe-area-inset-bottom)); }
 .lightbox button {
     display: inline-flex; align-items: center; justify-content: center; gap: 10px;
@@ -778,6 +845,17 @@ input[type='date'].field__control::-webkit-date-and-time-value { text-align: lef
 .project-meta dt { font-family: var(--font-sans); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold-text); }
 .project-meta dd { font-style: italic; font-weight: 400; color: var(--ink); }
 .project-story { max-width: 40rem; margin-inline: auto; margin-block: clamp(56px, 7vw, 104px); }
+
+/* Project page: the vertical cover on the left; title, details and story on the right. */
+.project-hero { display: grid; gap: clamp(32px, 5vw, 80px); align-items: start; padding-block: clamp(24px, 4vw, 56px) clamp(72px, 9vw, 128px); }
+@media (min-width: 48rem) { .project-hero { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+@media (min-width: 64rem) { .project-hero__media { position: sticky; top: calc(var(--header-h) + 24px); } }
+.project-hero--no-cover { grid-template-columns: minmax(0, 1fr); max-width: 48rem; }
+.project-hero__body { display: grid; gap: clamp(28px, 3.5vw, 44px); min-width: 0; }
+.project-hero__head { display: grid; gap: 18px; justify-items: start; }
+.project-hero__head h1 { font-size: clamp(2rem, 1.4rem + 2.2vw, 3.4rem); line-height: 1.12; }
+.project-hero .project-meta { justify-content: flex-start; padding-top: 18px; border-top: 1px solid var(--line); width: 100%; }
+.project-hero .project-story { margin: 0; }
 .project-nav { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); border-top: 1px solid rgba(138, 133, 126, 0.3); padding-top: 40px; }
 @media (min-width: 40rem) { .project-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .project-nav a { display: grid; gap: 6px; min-height: 44px; text-decoration: none; padding: 8px 0; }
@@ -799,6 +877,8 @@ input[type='date'].field__control::-webkit-date-and-time-value { text-align: lef
 .site-footer { padding-block: clamp(88px, 10vw, 144px) max(36px, env(safe-area-inset-bottom)); }
 .site-footer__brand { display: grid; justify-items: center; gap: 8px; text-align: center; margin-bottom: clamp(56px, 7vw, 96px); }
 .site-footer__brand .logo { align-items: center; color: var(--ink); }
+/* Balanced lines, so the tagline never ends with a single word on its own line. */
+.site-footer__tagline { max-width: 34rem; text-wrap: balance; }
 .site-footer__brand .logo__mark { height: clamp(96px, 70px + 6vw, 150px); }
 .site-footer__grid { display: grid; gap: 44px; grid-template-columns: minmax(0, 1fr); text-align: center; }
 @media (min-width: 40rem) { .site-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -813,6 +893,8 @@ input[type='date'].field__control::-webkit-date-and-time-value { text-align: lef
 .site-footer__bottom ul { display: flex; flex-wrap: wrap; gap: 0 28px; }
 .site-footer__bottom a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; transition: color 0.6s var(--ease-soft); }
 .site-footer__bottom a:hover { color: var(--gold-text); }
+.site-footer__consent { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; text-underline-offset: 0.22em; text-decoration-color: var(--gold); transition: color 0.6s var(--ease-soft); }
+.site-footer__consent:hover, .site-footer__consent:focus-visible { color: var(--gold-text); text-decoration-line: underline; }
 
 /* -------------------------------------------------------------------------
  * Cookie banner (small, non-blocking)
@@ -884,3 +966,29 @@ html.has-smoother #smooth-wrapper { overflow: hidden; }
 /* Eyebrow links (category on product page, event type on project page) */
 .eyebrow a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; background-image: linear-gradient(var(--gold), var(--gold)); background-size: 100% 1px; background-repeat: no-repeat; background-position: 0 75%; transition: color 0.6s var(--ease-soft); }
 .eyebrow a:hover { color: var(--ink); }
+
+/* Text links inside running text are underlined so they read as clickable. */
+:is(p, .checkbox__label, .site-footer__bottom li, .site-footer__list--contact li) a:not([class]) {
+    text-decoration-line: underline;
+    text-decoration-color: var(--gold);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+}
+/* Footer contact and policy links: underline on hover only. */
+:is(.site-footer__bottom li, .site-footer__list--contact li) a:not([class]):not(:hover, :focus-visible) { text-decoration-line: none; }
+
+/* Garland photos behind the page intros and the call-to-action band (config decorron.decor_photos) */
+/* Breathing room above (after the breadcrumbs) and below (the following sections start with padding-top: 0) */
+.page-intro--photo { background-color: #f3f0eb; overflow: clip; margin-block: clamp(16px, 2.5vw, 32px) clamp(56px, 7vw, 104px); }
+.page-intro__photo img { object-position: 50% 35%; }
+/* A light veil in the middle keeps the centred text crisp */
+.page-intro--photo::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse 50% 70% at 50% 50%, rgba(246, 244, 239, 0.7), rgba(246, 244, 239, 0) 100%); }
+.cta-band--photo { background-color: #222120; }
+.cta-band__photo img { object-position: 50% 50%; }
+.cta-band--photo > :not(.photo-bg) { position: relative; z-index: 1; }
+.cta-band--photo p { color: rgba(255, 255, 255, 0.78); }
+@media (max-width: 47.99rem) {
+    /* Narrow screens show only the outer edge of each cluster */
+    .page-intro__photo img { object-position: 0% 0%; opacity: 0.5; }
+    .cta-band__photo img { opacity: 0.6; }
+}

@@ -2,8 +2,8 @@
 
 namespace App\Http\Requests;
 
+use App\Services\Recaptcha;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
@@ -86,23 +86,34 @@ class InquiryRequest extends FormRequest
         return $started === 0 || (time() - $started) < config('decorron.form_min_seconds');
     }
 
+    /**
+     * Runs the reCAPTCHA check once the fields are valid. A low invisible-check score sends
+     * the visitor back with the checkbox challenge shown; nothing is saved until one passes.
+     */
     protected function passedValidation(): void
     {
-        $secret = config('decorron.turnstile.secret_key');
-        if (! $secret) {
+        $recaptcha = app(Recaptcha::class);
+        if (! $recaptcha->enabled()) {
             return;
         }
 
-        $response = Http::asForm()->timeout(5)->post('https://challenges.cloudflare.com/turnstile/v0/siteverify', [
-            'secret' => $secret,
-            'response' => (string) $this->input('cf-turnstile-response'),
-            'remoteip' => $this->ip(),
-        ]);
+        $passed = $this->filled('g-recaptcha-response')
+            ? $recaptcha->passesChallenge($this->input('g-recaptcha-response'), $this->ip())
+            : $recaptcha->passesInvisibleCheck($this->input('recaptcha_token'), $this->ip());
 
-        if (! $response->json('success')) {
-            throw ValidationException::withMessages(['message' => 'Проверката срещу спам не беше успешна. Моля, опитайте отново.'])
-                ->redirectTo($this->getRedirectUrl());
+        if ($passed) {
+            return;
         }
+
+        if ($recaptcha->hasChallenge()) {
+            $this->session()->flash('recaptcha_challenge', true);
+        }
+
+        throw ValidationException::withMessages([
+            'recaptcha' => $recaptcha->hasChallenge()
+                ? 'Моля, потвърдете, че не сте робот, и изпратете отново.'
+                : 'Проверката срещу спам не беше успешна. Моля, опитайте отново.',
+        ])->redirectTo($this->getRedirectUrl());
     }
 
     protected function getRedirectUrl(): string

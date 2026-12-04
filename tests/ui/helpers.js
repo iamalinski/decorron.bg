@@ -274,7 +274,9 @@ export async function auditLayout(page, { mobile }) {
             const hasRatio = getComputedStyle(img).aspectRatio !== 'auto';
             if (!hasDims && !hasRatio) problems.push(`Image without width/height: ${img.src}`);
             const rendered = img.getBoundingClientRect().width * window.devicePixelRatio;
-            if (img.complete && img.naturalWidth > 0 && rendered > 0 && img.naturalWidth / rendered > 2.01) {
+            // The blurred backdrop behind a photo uses the smallest variant on purpose; its sharpness does not matter.
+            const isBackdrop = img.classList.contains('picture-backdrop');
+            if (!isBackdrop && img.complete && img.naturalWidth > 0 && rendered > 0 && img.naturalWidth / rendered > 2.01) {
                 problems.push(`Oversized image (${img.naturalWidth}px for ${Math.round(rendered)}px): ${img.currentSrc}`);
             }
         }

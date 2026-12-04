@@ -53,7 +53,7 @@ class SecurityHeaders
         $script = ["'self'", "'nonce-{$nonce}'"];
         $connect = ["'self'"];
         $img = ["'self'", 'data:', 'https://i.ytimg.com'];
-        $frame = ['https://www.youtube-nocookie.com', 'https://challenges.cloudflare.com'];
+        $frame = ['https://www.youtube-nocookie.com'];
 
         if (app()->environment('local') && is_file(public_path('hot'))) {
             $hot = trim((string) file_get_contents(public_path('hot')));
@@ -82,8 +82,12 @@ class SecurityHeaders
             $img[] = 'https://www.facebook.com';
         }
 
-        if (config('decorron.turnstile.site_key')) {
-            $script[] = 'https://challenges.cloudflare.com';
+        if (filled(config('decorron.recaptcha.v3_site_key'))) {
+            $script[] = 'https://www.google.com/recaptcha/';
+            $script[] = 'https://www.gstatic.com/recaptcha/';
+            $frame[] = 'https://www.google.com/recaptcha/';
+            $frame[] = 'https://recaptcha.google.com/recaptcha/';
+            $connect[] = 'https://www.google.com/recaptcha/';
         }
 
         $style = ["'self'", "'unsafe-inline'", 'http://127.0.0.1:5173'];
@@ -97,7 +101,7 @@ class SecurityHeaders
             'img-src '.implode(' ', array_unique($img)),
             'font-src '.implode(' ', $font),
             'connect-src '.implode(' ', array_unique($connect)),
-            'frame-src '.implode(' ', $frame),
+            'frame-src '.implode(' ', array_unique($frame)),
             "object-src 'none'",
             "base-uri 'self'",
             "form-action 'self'",

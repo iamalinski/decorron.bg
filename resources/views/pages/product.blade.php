@@ -61,7 +61,7 @@
     @if ($related->isNotEmpty())
         <section class="section section--rule" aria-labelledby="podobni">
             <div class="container-site">
-                <x-section-heading script="още идеи" :eyebrow="$product->category->name" title="Може да харесате още" id="podobni" />
+                <x-section-heading :eyebrow="$product->category->name" title="Може да харесате още" id="podobni" />
                 <div class="grid-cards">
                     @foreach ($related as $item)
                         <x-product-card :product="$item" :show-category="false" />

@@ -68,31 +68,53 @@ function loadAnalytics(banner) {
     }
 }
 
+/** Removes analytics cookies (Google Analytics, Meta) for this host and its parent domain. */
+function clearAnalyticsCookies() {
+    const host = window.location.hostname;
+    const domains = ['', host, `.${host}`, `.${host.split('.').slice(-2).join('.')}`];
+    document.cookie.split('; ')
+        .map((pair) => pair.split('=')[0])
+        .filter((name) => /^(_ga|_gid|_gat|_gcl|_fbp)/.test(name))
+        .forEach((name) => domains.forEach((domain) => {
+            document.cookie = `${name}=; max-age=0; path=/${domain ? `; domain=${domain}` : ''}`;
+        }));
+}
+
 export function initConsent() {
     const banner = document.querySelector('[data-consent]');
     if (!banner) return;
 
     const hasTrackers = Boolean(banner.dataset.gtm || banner.dataset.ga4 || banner.dataset.pixel);
-    const choice = read();
-
-    if (choice === 'accepted') {
-        loadAnalytics(banner);
-        return;
-    }
-    if (choice === 'rejected' || !hasTrackers) {
-        // Without analytics configured there is nothing to consent to.
-        return;
-    }
-
-    banner.hidden = false;
+    let loaded = false;
+    const load = () => {
+        if (!loaded) loadAnalytics(banner);
+        loaded = true;
+    };
 
     banner.querySelector('[data-consent-accept]')?.addEventListener('click', () => {
         write('accepted');
         banner.hidden = true;
-        loadAnalytics(banner);
+        load();
     });
     banner.querySelector('[data-consent-reject]')?.addEventListener('click', () => {
         write('rejected');
         banner.hidden = true;
+        clearAnalyticsCookies();
+        // Scripts that already run cannot be unloaded; a reload stops them.
+        if (loaded) window.location.reload();
     });
+
+    // "Настройки за бисквитки" in the footer: withdrawing consent is as easy as giving it.
+    document.querySelectorAll('[data-consent-open]').forEach((button) => button.addEventListener('click', () => {
+        banner.hidden = false;
+        banner.querySelector('[data-consent-accept]')?.focus();
+    }));
+
+    const choice = read();
+    if (choice === 'accepted') {
+        load();
+    } else if (choice !== 'rejected' && hasTrackers) {
+        // Without analytics configured there is nothing to consent to.
+        banner.hidden = false;
+    }
 }

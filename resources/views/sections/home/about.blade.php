@@ -6,7 +6,7 @@
     <div class="container-site">
         <div class="about__grid">
             <div>
-                <x-section-heading script="за нас" eyebrow="Студио Decorron" :center="false" :title="$home->about_title ?: 'Студио за декорация с усет към детайла'" id="za-nas-zaglavie" />
+                <x-section-heading eyebrow="Студио Decorron" :center="false" :title="$home->about_title ?: 'Студио за декорация с усет към детайла'" id="za-nas-zaglavie" />
                 <div class="prose-site" data-reveal>
                     {!! \App\Support\Html::paragraphs($home->about_text) !!}
                 </div>
@@ -26,7 +26,7 @@
             <figure class="manager">
                 @if ($home->manager_photo)
                     <div class="mat mat--tilt-right">
-                        <div class="frame frame--4x5" data-reveal="image">
+                        <div class="frame frame--natural" data-reveal="image">
                             <x-picture :path="$home->manager_photo" :alt="$home->manager_photo_alt ?: $home->manager_name" sizes="(min-width: 64rem) 420px, 90vw" />
                         </div>
                     </div>
@@ -37,7 +37,7 @@
                     @endif
                     <div>
                         <p class="manager__name">{{ $home->manager_name ?: 'Вероника Алинска' }}</p>
-                        <p class="manager__role">{{ $home->manager_role ?: 'Управител и дизайнер' }}</p>
+                        <p class="manager__role">{{ $home->manager_role ?: 'Управител и декоратор' }}</p>
                     </div>
                 </figcaption>
             </figure>
@@ -49,7 +49,7 @@
     <section class="section surface-dark" aria-labelledby="protses-zaglavie">
         <div class="container-site">
             @if (! empty($home->process))
-                <x-section-heading script="стъпка по стъпка" eyebrow="Как работим" :title="$home->process_title ?: 'От идеята до последния балон'" id="protses-zaglavie" />
+                <x-section-heading eyebrow="Как работим" :title="$home->process_title ?: 'От идеята до последния балон'" id="protses-zaglavie" />
                 <ol class="process__list">
                     @foreach ($home->process as $step)
                         <li class="process__item" data-reveal>
@@ -63,7 +63,7 @@
 
             @if ($testimonials->isNotEmpty())
                 <div class="testimonials">
-                    <x-section-heading script="думите на нашите клиенти" eyebrow="Отзиви" :title="$home->testimonials_title ?: 'Какво казват клиентите ни'" level="h3" />
+                    <x-section-heading eyebrow="Отзиви" :title="$home->testimonials_title ?: 'Какво казват клиентите ни'" level="h3" />
                     <div class="testimonials__grid">
                         @foreach ($testimonials as $testimonial)
                             <figure class="testimonial" data-reveal>

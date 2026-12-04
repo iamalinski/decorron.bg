@@ -3,6 +3,9 @@
     $fields = ['name', 'phone', 'email', 'event_type', 'event_date', 'place', 'product', 'message', 'consent'];
     $err = fn (string $f) => $errors->has($f);
     $describedBy = fn (string $f, ?string $hint = null) => trim(($hint ? $hint.' ' : '').($errors->has($f) ? 'greshka-'.$f : '')) ?: null;
+    $recaptcha = app(\App\Services\Recaptcha::class);
+    // Once shown, the checkbox stays until the inquiry is sent, also after other field errors.
+    $showChallenge = $recaptcha->hasChallenge() && (session('recaptcha_challenge') || old('recaptcha_challenge'));
 @endphp
 <div id="forma" class="contact-form">
     @if (session('inquiry_sent'))
@@ -14,7 +17,8 @@
             </div>
         </div>
     @else
-        <form class="form" method="post" action="{{ route('contact.store') }}" novalidate data-inquiry-form aria-labelledby="{{ $headingId }}">
+        <form class="form" method="post" action="{{ route('contact.store') }}" novalidate data-inquiry-form aria-labelledby="{{ $headingId }}"
+              @if ($recaptcha->enabled() && ! $showChallenge) data-recaptcha-v3="{{ config('decorron.recaptcha.v3_site_key') }}" @endif>
             @csrf
             <input type="hidden" name="ts" value="{{ encrypt(time()) }}">
             <div class="hp-field" aria-hidden="true">
@@ -107,10 +111,22 @@
                 @error('consent')<p class="field__error" id="greshka-consent"><x-glyph name="alert" />{{ $message }}</p>@enderror
             </div>
 
-            @if (config('decorron.turnstile.site_key'))
-                <div class="cf-turnstile" data-sitekey="{{ config('decorron.turnstile.site_key') }}" data-language="bg"></div>
+            @if ($recaptcha->enabled())
+                {{-- Invisible check on submit; the checkbox appears only after a low score. --}}
+                <input type="hidden" name="recaptcha_token" value="" data-recaptcha-token>
+                @if ($showChallenge)
+                    <input type="hidden" name="recaptcha_challenge" value="1">
+                    <div @class(['field', 'field--invalid' => $err('recaptcha')])>
+                        <p class="field__hint" id="recaptcha-hint">Последна стъпка: потвърдете, че не сте робот.</p>
+                        <div class="recaptcha-box" data-recaptcha-challenge data-sitekey="{{ config('decorron.recaptcha.v2_site_key') }}"></div>
+                        @error('recaptcha')<p class="field__error" id="greshka-recaptcha"><x-glyph name="alert" />{{ $message }}</p>@enderror
+                    </div>
+                @else
+                    @error('recaptcha')<p class="field__error" id="greshka-recaptcha" tabindex="-1"><x-glyph name="alert" />{{ $message }}</p>@enderror
+                @endif
+                <p class="field__hint recaptcha-note">Формата е защитена с reCAPTCHA. Прилагат се <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Политиката за поверителност</a> и <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Общите условия</a> на Google.</p>
                 @push('overlays')
-                    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer nonce="{{ Vite::cspNonce() }}"></script>
+                    <script src="https://www.google.com/recaptcha/api.js?render={{ config('decorron.recaptcha.v3_site_key') }}&hl=bg" async defer nonce="{{ Vite::cspNonce() }}"></script>
                 @endpush
             @endif
 

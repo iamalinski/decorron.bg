@@ -3,7 +3,8 @@
         <div class="site-footer__brand">
             <x-logo variant="light" :tagline="false" />
             <p class="script" aria-hidden="true">моменти, които остават</p>
-            <p class="text-soft" style="max-width: 34rem">{{ $settings->tagline ?: 'Декорация за събития, създадена с внимание към всеки детайл.' }}</p>
+            {{-- The last two words stay together, so no word is left alone on the last line. --}}
+            <p class="text-soft site-footer__tagline">{{ preg_replace('/\s+(\S+)\s*$/u', "\u{00A0}$1", $settings->tagline ?: 'Декорация за събития, създадена с внимание към всеки детайл.') }}</p>
         </div>
 
         <div class="site-footer__grid">
@@ -19,7 +20,7 @@
 
             <div>
                 <h2 class="site-footer__title">Контакти</h2>
-                <ul class="site-footer__list">
+                <ul class="site-footer__list site-footer__list--contact">
                     @if ($settings->email)
                         <li><a href="mailto:{{ $settings->email }}">{{ $settings->email }}</a></li>
                     @endif
@@ -40,10 +41,13 @@
         </div>
 
         <div class="site-footer__bottom">
-            <p>© {{ now()->year }} Decorron. Всички права запазени.</p>
+            <p>© {{ now()->year }} {{ config('decorron.company.name') }} · ЕИК {{ config('decorron.company.eik') }}. Всички права запазени.</p>
             <ul>
                 <li><a href="{{ route('policy.privacy') }}">Политика за поверителност</a></li>
                 <li><a href="{{ route('policy.cookies') }}">Политика за бисквитки</a></li>
+                @if ($settings->gtm_id || $settings->ga4_id || $settings->meta_pixel_id)
+                    <li><button type="button" class="site-footer__consent" data-consent-open>Настройки за бисквитки</button></li>
+                @endif
             </ul>
         </div>
     </div>

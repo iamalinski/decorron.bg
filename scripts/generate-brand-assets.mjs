@@ -18,8 +18,8 @@ const WHITE = '#ffffff';
 
 const font = (file) => `data:font/woff2;base64,${readFileSync(`${pub}/fonts/${file}`).toString('base64')}`;
 const fontFaces = `
-@font-face{font-family:'Great Vibes';src:url(${font('great-vibes-cyrillic-400-normal.woff2')}) format('woff2');unicode-range:U+0400-045F}
-@font-face{font-family:'Great Vibes';src:url(${font('great-vibes-latin-400-normal.woff2')}) format('woff2');unicode-range:U+0000-00FF}
+@font-face{font-family:'Bad Script';src:url(${font('bad-script-cyrillic-400-normal.woff2')}) format('woff2');unicode-range:U+0400-045F}
+@font-face{font-family:'Bad Script';src:url(${font('bad-script-latin-400-normal.woff2')}) format('woff2');unicode-range:U+0000-00FF}
 @font-face{font-family:'Cormorant Garamond';font-weight:500;src:url(${font('cormorant-garamond-cyrillic-500-normal.woff2')}) format('woff2');unicode-range:U+0400-045F}
 @font-face{font-family:'Cormorant Garamond';font-weight:500;src:url(${font('cormorant-garamond-latin-500-normal.woff2')}) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
 @font-face{font-family:'Manrope';font-weight:500;src:url(${font('manrope-latin-500-normal.woff2')}) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
@@ -74,7 +74,7 @@ const ogHtml = `<!doctype html><html lang="bg"><head><meta charset="utf-8"><styl
   .b4{right:170px;top:250px;transform:rotate(-6deg);opacity:.35}
   .main{position:absolute;inset:0 0 98px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding-top:6px}
   .logo svg{display:block}
-  .script{font-family:'Great Vibes';font-size:50px;color:#5f5b55;line-height:1.15;margin-top:-4px}
+  .script{font-family:'Bad Script';font-size:42px;color:#5f5b55;line-height:1.15;margin-top:-4px}
   .kicker{display:flex;align-items:center;gap:18px;margin-top:12px;font-size:17px;letter-spacing:.32em;text-transform:uppercase;color:#4a4743}
   .kicker::before,.kicker::after{content:'';width:46px;height:1px;background:rgba(33,33,33,.35)}
   .band{position:absolute;left:0;right:0;bottom:0;height:98px;background:${INK};color:${WHITE};display:flex;align-items:center;justify-content:center;padding:0 56px}
@@ -146,6 +146,11 @@ icoImages.forEach(({ size, png }, i) => {
     offset += png.length;
 });
 writeFileSync(`${pub}/favicon.ico`, Buffer.concat([header, ...icoImages.map(({ png }) => png)]));
+
+/** Email header logo: white on charcoal, 3× the 160 px it is shown at (email clients do not render SVG). */
+await page.setViewportSize({ width: 480, height: 255 });
+await page.setContent(`<html><body style="margin:0;background:${INK}">${logoSvg(WHITE, 480).replace("<svg ", "<svg style=\"display:block\" ")}</body></html>`);
+await page.screenshot({ path: `${pub}/images/email-logo.png`, type: "png" });
 
 await browser.close();
 console.log('Brand assets generated.');
