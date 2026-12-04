@@ -695,6 +695,8 @@ html.motion-ok .hero__balloon--3, html.motion-ok .hero__balloon--6 { animation-d
 .testimonials { margin-top: clamp(104px, 13vw, 184px); }
 .testimonials__grid { display: grid; gap: clamp(56px, 6vw, 72px); grid-template-columns: minmax(0, 1fr); max-width: 44rem; margin-inline: auto; }
 @media (min-width: 64rem) { .testimonials__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; max-width: none; } }
+.testimonials__divider { justify-self: center; width: 160px; }
+@media (min-width: 64rem) { .testimonials__divider { display: none; } }
 .testimonial { display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; padding-inline: clamp(8px, 2.5vw, 40px); min-width: 0; }
 @media (min-width: 64rem) { .testimonial + .testimonial { border-left: 1px solid rgba(138, 133, 126, 0.3); } }
 @media (min-width: 64rem) { .surface-dark .testimonial + .testimonial { border-left-color: rgba(255, 255, 255, 0.16); } }

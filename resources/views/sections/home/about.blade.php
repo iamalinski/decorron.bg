@@ -66,6 +66,10 @@
                     <x-section-heading eyebrow="Отзиви" :title="$home->testimonials_title ?: 'Какво казват клиентите ни'" level="h3" />
                     <div class="testimonials__grid">
                         @foreach ($testimonials as $testimonial)
+                            @unless ($loop->first)
+                                {{-- Separates the stacked testimonials on phones and tablets; desktop columns use vertical lines. --}}
+                                <div class="divider testimonials__divider" aria-hidden="true"><x-glyph name="sparkle" /></div>
+                            @endunless
                             <figure class="testimonial" data-reveal>
                                 <blockquote>„{{ trim($testimonial->text, '„“"') }}“</blockquote>
                                 <figcaption>
