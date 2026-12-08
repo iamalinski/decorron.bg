@@ -29,7 +29,7 @@
             @endif
 
             <div style="margin-top: clamp(56px, 7vw, 96px)">
-                <x-cta-band title="Да подредим и вашето събитие" />
+                <x-cta-band title="Нека да украсим и вашето събитие" />
             </div>
         </div>
     </section>
